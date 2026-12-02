@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172e31">
+<meta name="description" content="RollDuck Windows版の構造マップ。1打鍵の入力から自動修正、次の打鍵での再判定までをファイル名・関数名からたどれます。">
+<title>RollDuck｜Windows版 構造マップ</title>
+<style>:root{color-scheme:light;--ink:#172e31;--text:#263b3e;--muted:#506668;--line:#d8e1dc;--green:#17655a;--mint:#c9efd8;--paper:#f6f8f5;--mono:"IBM Plex Mono",Consolas,"SFMono-Regular",monospace;font-family:"Inter","Yu Gothic UI","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;color:var(--text);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0;font-size:1rem;line-height:1.6}a{color:var(--green)}button,input{font:inherit}button,summary,a{-webkit-tap-highlight-color:transparent}button,summary{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #247caa;outline-offset:3px}[hidden]{display:none!important}.wrap{width:min(1216px,calc(100% - clamp(32px,8vw,128px)));margin:auto}.skip{position:absolute;left:1rem;top:-8rem;z-index:9;background:white;padding:.5rem 1rem}.skip:focus{top:1rem}.bar{background:white;border-bottom:1px solid var(--line)}.bar-inner{display:flex;align-items:center;min-height:65px;gap:20px}.brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:bold 1.35rem/1 "Inter","Segoe UI",sans-serif;letter-spacing:-.035em}.logo{display:grid;place-items:center;background:#223d3b;border-radius:9px;width:34px;height:34px;box-shadow:inset 0 -3px #132a2c}.duck{display:grid;grid-template-columns:repeat(15,1.6px);grid-template-rows:repeat(9,1.6px)}.p-y{background:#ffe082}.p-o{background:#f6a356}.p-k{background:#152e32}.bar-label{font-size:.875rem;color:var(--muted);border-left:1px solid var(--line);padding-left:20px}.github{margin-left:auto;color:var(--ink);text-underline-offset:4px;font-size:.875rem;font-weight:650}
+.hero{margin:26px 0 30px;background-color:var(--ink);color:white;border-radius:16px;overflow:hidden;position:relative;padding:clamp(24px,3.2vw,44px);display:flex;align-items:center;justify-content:space-between;gap:20px;isolation:isolate}.hero:after{content:"";position:absolute;inset:0 0 0 40%;background-image:radial-gradient(#86aca533 .9px,transparent 1px);background-size:15px 15px;mask-image:linear-gradient(90deg,transparent,#000 40%);z-index:-1}.hero-copy h1{font-size:clamp(1.8rem,4.2vw,3.45rem);line-height:1.2;letter-spacing:-.065em;margin:9px 0 10px;font-weight:760}.hero-copy>p{margin:0}.hero-copy>p:last-child{color:#d6e4de;font-size:1rem}.platform{display:flex;gap:.5rem;align-items:center;font-size:.875rem;color:#d5eedb;font-weight:600}.windows{width:13px;height:13px;background:conic-gradient(from 90deg at 0 0,#acd9c2 25%,transparent 0) 0 0/7px 7px;background:linear-gradient(90deg,transparent 44%,#172e31 44% 56%,transparent 56%),linear-gradient(transparent 44%,#172e31 44% 56%,transparent 56%),#aedbc7}
+.trace{display:flex;align-items:center;flex:none;margin-right:2%;font-size:.88rem}.trace-key{display:flex;align-items:center}.trace kbd,.trace-key b{font-size:.86rem;font-weight:600;line-height:1.35;font-family:inherit;border:1px solid #71958d;background:#263f40;border-radius:7px;padding:7px 11px;white-space:nowrap}.trace kbd{box-shadow:0 3px 0 #6c8882}.trace-key b{background:#d8f1db;color:#20473c;border-color:#bad8c0}.wire{width:15px;height:1px;background:#82a59a}.branches{position:relative;padding-left:30px;display:grid;gap:10px}.branches:before{content:"";position:absolute;left:0;width:15px;top:50%;border-bottom:1px solid #87a59c}.branches>div{position:relative;background:#203b3c;border:1px solid #53736e;border-radius:6px;padding:3px 12px;min-width:96px}.branches>div:before{content:"";position:absolute;right:100%;width:15px;border-left:1px solid #87a59c;height:calc(50% + 7px)}.branches>div:first-child:before{top:50%;border-top:1px solid #87a59c;border-top-left-radius:5px}.branches>div:last-child:before{bottom:50%;border-bottom:1px solid #87a59c;border-bottom-left-radius:5px}.branches small,.branches strong{display:block}.branches small{font-size:.75rem;color:#b5d4c9}.branches strong{font-size:.875rem;font-weight:600}
+.layout{display:grid;grid-template-columns: minmax(185px,222px) minmax(0,1fr);gap:clamp(22px,4vw,64px);align-items:start}.sidebar{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;border-right:1px solid var(--line);padding:2px 15px 12px 0}.sidebar h2{font-size:.85rem;color:var(--muted);margin:0 0 17px}.nav-title,.nav-item{display:block;text-decoration:none;color:var(--text)}.nav-title{font-size:.92rem;font-weight:740;margin:16px 0 5px}.nav-item{display:flex;align-items:baseline;gap:9px;font-size:.875rem;line-height:1.45;padding:6px 6px;border-radius:5px}.nav-item span{font:.78rem var(--mono);min-width:18px;color:#54716a}.nav-item:hover,.nav-item[aria-current="location"]{background:#deeee4;color:#104f44}.nav-item[aria-current="location"]{box-shadow:inset 3px 0 #22735e}
+.search-tools{display:flex;align-items:center;gap:8px}.search-box{display:flex;align-items:center;gap:12px;background:white;border:1px solid #bccdc3;border-radius:8px;padding:0 14px;flex:1;min-width:0}.search-box:focus-within{outline:2px solid var(--green);outline-offset:1px}.search-box input{border:none;background:transparent;color:var(--ink);min-width:0;width:100%;padding:11px 0;outline:none;font-size:1rem}.search-box input:focus-visible{outline:0}.search-box input::placeholder{color:#627175}.lens{width:15px;height:15px;border:1.7px solid #59706a;border-radius:50%;position:relative;flex:none}.lens:after{content:"";height:1.7px;width:7px;position:absolute;right:-5px;bottom:-3px;background:#59706a;transform:rotate(46deg)}.clear{background:white;border:1px solid #b9c9c0;border-radius:7px;padding:9px 12px;color:var(--green);font-size:.875rem;font-weight:600}#results{color:var(--green);font-size:.875rem;margin:8px 0}#results:empty{display:none}
+.group{margin:24px 0 34px;scroll-margin-top:18px}.group-head{display:flex;align-items:center;gap:12px}.group-head h2{font-size:clamp(1.25rem,2.4vw,1.6rem);line-height:1.25;margin:0;color:var(--ink);letter-spacing:-.035em}.count{font-size:.78rem;color:#45605a;white-space:nowrap;padding:1px 8px;background:#e7eee7;border-radius:4px}.group-note{margin:5px 0 14px;color:var(--muted);font-size:.94rem}.tree{border:1px solid #cbd7cf;border-radius:12px;background:#fff;overflow:clip}.node{scroll-margin-top:15px}.node+.node{border-top:1px solid var(--line)}summary{list-style:none}summary::-webkit-details-marker{display:none}.node>summary{display:flex;align-items:center;gap:14px;min-height:67px;padding:10px 17px}.node>summary:hover,.node[open]>summary{background:#f0f6f0}.node[open]>summary{box-shadow:inset 4px 0 var(--green)}.node>summary:focus-visible{outline-offset:-3px}.num{flex:none;border-radius:6px;background:#eaf2ed;color:#20594d;display:grid;place-items:center;width:33px;height:31px;font:600 .875rem var(--mono)}.node-text{min-width:0;flex:1}.node-text strong{display:block;line-height:1.35;color:var(--ink);font-size:1.01rem}.entry{font:.8rem/1.45 var(--mono);display:block;color:#57676b;overflow-wrap:anywhere}.file{font:.82rem/1.4 var(--mono);color:#47635b;max-width:38%;overflow-wrap:anywhere}.chev{width:8px;height:8px;border-bottom:1.7px solid var(--green);border-right:1.7px solid var(--green);transform:rotate(45deg);margin:0 3px 4px 2px;flex:none}.node[open]>summary .chev{transform:rotate(225deg);margin-top:6px}
+.body{padding:16px clamp(16px,2.5vw,34px) 18px;border-top:1px solid var(--line)}.body p{margin:6px 0;overflow-wrap:anywhere}.body code{font-family:var(--mono);font-size:.85em;color:#19594e}.purpose{font-weight:650}.purpose:has(+.intro){display:none}.intro,.note{font-size:1rem;line-height:1.75;padding-bottom:8px}.unit{border-left:2px solid #cfdbd2;padding:3px 0 3px 15px;margin:13px 0}.unit h4{font-size:1rem;margin:0;color:var(--ink)}.unit p{font-size:1rem;line-height:1.65}.unit .symbols{line-height:1.65;font-size:.925rem;margin:3px 0}.ref{background:#edf3ef;padding:.12em .3em;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.ref small{color:#577169;font-size:.92em}.sub{margin:10px 0;border:1px solid var(--line);border-radius:7px;background:#fbfcfa}.sub>summary{font-weight:600;padding:9px 12px;font-size:.95rem;display:flex;gap:9px;align-items:baseline}.sub>summary:before{content:"›";font:1.1rem var(--mono);color:var(--green)}.sub[open]>summary:before{transform:rotate(90deg)}.sub-body{padding:0 14px 3px}.loop{font-size:.875rem;margin:12px 0;color:var(--muted)}.loop a{text-underline-offset:3px}.empty{padding:24px 12px}footer{border-top:1px solid var(--line);padding:18px 0 30px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.8125rem}
+@media(max-width:920px){.layout{grid-template-columns:180px minmax(0,1fr);gap:23px}.hero{padding:27px}.trace{margin-right:0}.file{max-width:31%}}
+@media(max-width:760px){.sidebar{display:none}.layout{display:block}.hero{margin:16px 0 18px;padding:22px}.trace{display:none}.wrap{width:calc(100% - 32px)}.group{margin:22px 0 28px}.bar-inner{min-height:54px}.file{max-width:32%}}
+@media(max-width:520px){.bar-inner{gap:12px}.bar-label{padding-left:12px;font-size:.76rem}.hero-copy h1{font-size:1.95rem}.hero-copy>p:last-child{font-size:.94rem}.node>summary{display:grid;grid-template-columns:28px minmax(0,1fr) 9px;gap:2px 9px;padding:9px 12px}.num{grid-column:1;grid-row:1 / span 2;height:27px;width:27px;font-size:.75rem}.node-text{grid-column:2;grid-row:1}.node-text strong{font-size:.99rem}.file{grid-column:2;grid-row:2;max-width:none;font-size:.76rem}.entry{font-size:.75rem}.chev{grid-column:3;grid-row:1 / span 2}.group-head{gap:8px}.body{padding:12px}.unit{padding-left:10px}.clear{padding:9px 7px}.search-tools{flex-wrap:wrap}.search-box{min-width:min(100%,215px)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#flow">本文へ移動</a>
+<header class="bar"><div class="wrap bar-inner"><a class="brand" href="#top"><span class="logo" aria-hidden="true"><span class="duck"><i class="p-y" style="grid-area:1/8"></i><i class="p-y" style="grid-area:1/9"></i><i class="p-y" style="grid-area:1/10"></i><i class="p-y" style="grid-area:1/11"></i><i class="p-y" style="grid-area:2/7"></i><i class="p-y" style="grid-area:2/8"></i><i class="p-y" style="grid-area:2/9"></i><i class="p-y" style="grid-area:2/10"></i><i class="p-y" style="grid-area:2/11"></i><i class="p-y" style="grid-area:2/12"></i><i class="p-y" style="grid-area:3/7"></i><i class="p-y" style="grid-area:3/8"></i><i class="p-y" style="grid-area:3/9"></i><i class="p-k" style="grid-area:3/10"></i><i class="p-y" style="grid-area:3/11"></i><i class="p-y" style="grid-area:3/12"></i><i class="p-o" style="grid-area:3/13"></i><i class="p-o" style="grid-area:3/14"></i><i class="p-y" style="grid-area:4/7"></i><i class="p-y" style="grid-area:4/8"></i><i class="p-y" style="grid-area:4/9"></i><i class="p-y" style="grid-area:4/10"></i><i class="p-y" style="grid-area:4/11"></i><i class="p-o" style="grid-area:4/12"></i><i class="p-o" style="grid-area:4/13"></i><i class="p-o" style="grid-area:4/14"></i><i class="p-y" style="grid-area:5/2"></i><i class="p-y" style="grid-area:5/3"></i><i class="p-y" style="grid-area:5/8"></i><i class="p-y" style="grid-area:5/9"></i><i class="p-y" style="grid-area:5/10"></i><i class="p-y" style="grid-area:5/11"></i><i class="p-y" style="grid-area:6/2"></i><i class="p-y" style="grid-area:6/3"></i><i class="p-y" style="grid-area:6/4"></i><i class="p-y" style="grid-area:6/5"></i><i class="p-y" style="grid-area:6/6"></i><i class="p-y" style="grid-area:6/7"></i><i class="p-y" style="grid-area:6/8"></i><i class="p-y" style="grid-area:6/9"></i><i class="p-y" style="grid-area:6/10"></i><i class="p-y" style="grid-area:6/11"></i><i class="p-y" style="grid-area:7/3"></i><i class="p-y" style="grid-area:7/4"></i><i class="p-y" style="grid-area:7/5"></i><i class="p-y" style="grid-area:7/6"></i><i class="p-y" style="grid-area:7/7"></i><i class="p-y" style="grid-area:7/8"></i><i class="p-y" style="grid-area:7/9"></i><i class="p-y" style="grid-area:7/10"></i><i class="p-y" style="grid-area:7/11"></i><i class="p-y" style="grid-area:8/4"></i><i class="p-y" style="grid-area:8/5"></i><i class="p-y" style="grid-area:8/6"></i><i class="p-y" style="grid-area:8/7"></i><i class="p-y" style="grid-area:8/8"></i><i class="p-y" style="grid-area:8/9"></i><i class="p-y" style="grid-area:8/10"></i><i class="p-o" style="grid-area:9/6"></i><i class="p-o" style="grid-area:9/7"></i><i class="p-o" style="grid-area:9/8"></i></span></span>RollDuck</a><span class="bar-label">開発ドキュメント</span><a class="github" href="https://github.com/Ruseu29/Rollduck_about">GitHub</a></div></header>
+<main class="wrap" id="top">
+<div class="hero"><div class="hero-copy"><p class="platform"><span class="windows" aria-hidden="true"></span> Windows版</p><h1>アプリの構造マップ</h1><p>1打鍵が修正に変わるまでを、ファイルと関数からたどる。</p></div>
+<div class="trace" aria-label="入力ごとの処理分岐"><div class="trace-key"><kbd>キー入力</kbd><span class="wire" aria-hidden="true"></span><b>候補判定</b></div><div class="branches"><div><small>修正する</small><strong>キー送信へ</strong></div><div><small>見送る</small><strong>次の打鍵へ</strong></div></div></div></div>
+<div class="layout"><aside class="sidebar"><nav aria-label="構造マップの目次"><h2>目次</h2>
+<a class="nav-title" href="#flow">1打鍵ごとの処理</a>
+<a class="nav-item" href="#input"><span>01</span>キー入力の受付</a>
+<a class="nav-item" href="#state"><span>02</span>入力状態の更新</a>
+<a class="nav-item" href="#detect"><span>03</span>誤字の検出・候補判定</a>
+<a class="nav-item" href="#plan"><span>04</span>修正操作列の作成・予約</a>
+<a class="nav-item" href="#send"><span>05</span>キー送信・結果記録</a>
+<a class="nav-item" href="#review"><span>06</span>修正後の追跡・次打鍵</a>
+<a class="nav-title" href="#modules">主処理の外にある機能</a>
+<a class="nav-item" href="#lifecycle"><span>A</span>起動・常駐・終了</a>
+<a class="nav-item" href="#gui"><span>B</span>GUI・設定画面</a>
+<a class="nav-item" href="#notify"><span>C</span>通知・トレイ</a>
+<a class="nav-item" href="#settings"><span>D</span>個別設定・データ</a>
+<a class="nav-item" href="#package"><span>E</span>配布・インストーラ</a></nav></aside>
+<div class="content">
+<div class="search-tools" hidden><label class="search-box"><span class="lens" aria-hidden="true"></span><input id="query" type="search" autocomplete="off" aria-label="機能名・ファイル名・関数名で検索" placeholder="機能名・ファイル名・関数名で検索"></label><button type="button" class="clear" hidden>検索を解除</button></div>
+<p id="results" role="status" aria-live="polite"></p>
+
+<section class="group" id="flow" aria-labelledby="flow-title"><div class="group-head"><h2 id="flow-title">1打鍵ごとの処理</h2><span class="count">6 ステップ</span></div><p class="group-note">修正が必要なときは、判定からキー送信へ進みます。</p><div class="tree">
+<details class="node" id="input"><summary><span class="num">01</span><span class="node-text"><strong>キー入力の受付</strong><span class="entry">FilteredMonitor.win32_event_filter</span></span><code class="file">monitor.py</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">入力フックで物理キーを受け取る。</p><p class="intro">入口は <code>FilteredMonitor.win32_event_filter</code>。Windowsのキーボードフックで取得した入力を、通常のキーコールバックへ渡す。</p>
+<article class="unit"><h4>入力を捕まえる</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L105">FilteredMonitor.win32_event_filter<small>:105</small></code></p><p>物理キー・押下状態・リピートを取得し、入力ごとに番号を更新。自動送信のキーは分離する。</p>
+</article>
+<article class="unit"><h4>入力を整理する</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L147">FilteredMonitor.on_press<small>:147</small></code></p><p>記録を構成し、入力先と修飾キーを調べて <code>Service.consume</code> へ渡す。</p>
+</article>
+<details class="sub"><summary>対象となる入力の条件</summary><div class="sub-body">
+<article class="unit"><h4>キーボード配列・IME</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/logger_filter.py">logger_filter.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/logger_filter.py#L88">get_key_layout<small>:88</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/logger_filter.py#L105">get_ime_open<small>:105</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/logger_filter.py#L58">Log_edit.add<small>:58</small></code></p><p>日本語配列・IMEオンの入力に限定。</p>
+</article>
+<article class="unit"><h4>入力先の取得</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L52">WindowContext.current<small>:52</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L67">WindowContext.modified<small>:67</small></code></p><p>フォーカス・プロセス・配列を確認。自アプリ、検出できるパスワード用Edit欄、修飾キーなどを除外。</p>
+</article>
+<article class="unit"><h4>入力データ化</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/logger_filter.py">logger_filter.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/logger_filter.py#L123">type_dataset<small>:123</small></code></p><p>キー、時刻、間隔、配列、IME状態などを取得。</p>
+</article>
+<article class="unit"><h4>Shift区間</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L18">starts_shift_segment<small>:18</small></code></p><p>Shift付き英字の開始を検出。継続区間の保護はサービス側で実行。</p>
+</article>
+<article class="unit"><h4>自動入力の分離</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L111">Service.observe_injected_hook<small>:111</small></code></p><p>自分の送信を判定入力に戻さない。他ツールの自動入力は文脈と送信予約を破棄。</p>
+</article>
+<article class="unit"><h4>クリック・スクロール</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L196">FilteredMonitor.on_click<small>:196</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L200">FilteredMonitor.start<small>:200</small></code></p><p>入力区切りとして文脈をリセット。</p>
+</article></div></details></div></details>
+<details class="node" id="state"><summary><span class="num">02</span><span class="node-text"><strong>入力状態の更新</strong><span class="entry">Service.consume</span></span><code class="file">service.py</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">入力途中のローマ字列を更新する。</p><p class="intro">入口は <code>Service.consume</code>。画面を直接読み取るのではなく、これまでのローマ字入力を内部バッファ <code>self.text</code> として保持する。</p>
+<article class="unit"><h4>送信予約を無効化</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L127">Service.activity<small>:127</small></code></p><p>新しいキーや区切りで古い予約を取り消す（01のフックからも呼ばれる）。</p>
+</article>
+<article class="unit"><h4>入力バッファ更新</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L242">Service.consume<small>:242</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L229">Service._shift_segment_blocked<small>:229</small></code></p><p>文字を追加／削除。対象外・入力先変更・2秒超の間隔・区切り等で文脈をリセット。</p>
+</article>
+<article class="unit"><h4>文字の取り出し</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py">model.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py#L59">event_text<small>:59</small></code></p><p>pynputのキー表現を1文字に変換。</p>
+</article>
+<article class="unit"><h4>かな単位の削除</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/typing.py">typing.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/typing.py#L65">delete_last_character<small>:65</small></code></p><p>Backspaceで画面上の1文字が消えるよう、ローマ字列を再構成。</p>
+</article>
+<article class="unit"><h4>登録語の追跡</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py">registered_words.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L81">RegisteredWords.update<small>:81</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L59">RegisteredWords._scan<small>:59</small></code></p><p>登録語や入力途中の保護範囲を追跡。</p>
+</article>
+<article class="unit"><h4>文脈の破棄</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L140">Service.boundary<small>:140</small></code></p><p>内部文字列、登録語の状態、修正予約、再判定情報を破棄。</p>
+</article></div></details>
+<details class="node" id="detect"><summary><span class="num">03</span><span class="node-text"><strong>誤字の検出・候補判定</strong><span class="entry">RegisteredWords.inspect</span></span><code class="file">detector.py / statistics.py</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">入力の末尾付近から誤字と修正先を探す。</p><p class="intro">入口は <code>RegisteredWords.inspect</code> → <code>FutureDetector.inspect_live</code> → <code>FutureDetector.inspect</code>。登録語以降の入力を調べ、誤字候補を1つ選ぶ。</p>
+<details class="sub"><summary>A　候補箇所の発見</summary><div class="sub-body">
+<article class="unit"><h4>登録語保護</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py">registered_words.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L143">RegisteredWords.inspect<small>:143</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L120">RegisteredWords.blocks<small>:120</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L27">rebase<small>:27</small></code></p><p>保護境界を越えない範囲で判定し、候補位置を元の文字列に戻す。</p>
+</article>
+<article class="unit"><h4>調査範囲</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py">detector.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L127">FutureDetector.inspect_live<small>:127</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L73">FutureDetector.inspect<small>:73</small></code></p><p>最新の入力から設定上の最大0〜3文字前まで、長さ1〜2文字の編集元を調べる。</p>
+</article>
+<article class="unit"><h4>正常入力の保護</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py">detector.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L60">FutureDetector.guard<small>:60</small></code></p><p>過去に受容された長い入力や、即時修正率を参照。</p>
+</article>
+<article class="unit"><h4>前後の稀少性</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py">statistics.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L93">TwoSidedModel.evidence<small>:93</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L64">TwoSidedModel.choose_context<small>:64</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L85">TwoSidedModel.normalizer<small>:85</small></code></p><p>左右各最大2文字の根拠から出現率を計算。前後の文脈・観測数で誤字検出の条件を確認。</p>
+</article></div></details>
+<details class="sub"><summary>B　修正候補の点数計算</summary><div class="sub-body">
+<article class="unit"><h4>候補の列挙</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py">detector.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L73">FutureDetector.inspect<small>:73</small></code></p><p>辞書の修正ペアから置換先を列挙。</p>
+</article>
+<article class="unit"><h4>文脈との適合度</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py">statistics.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L20">CharacterModel.probability<small>:20</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L29">CharacterModel.sequence_logp<small>:29</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L37">CharacterModel.components<small>:37</small></code></p><p>左文脈と後続文字の対数確率差を計算。左は最大9文字の文脈を利用。</p>
+</article>
+<article class="unit"><h4>候補の事前重み</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py">detector.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L18">FutureDetector.__init__<small>:18</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L73">FutureDetector.inspect<small>:73</small></code></p><p>辞書での修正実績を重みに使用。左右の改善量－文字頻度の正規化＋事前重みで候補を順位付け。</p>
+</article>
+<article class="unit"><h4>複数打ち方の共有</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/pair_sharing.py">pair_sharing.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/pair_sharing.py#L6">shared_pairs<small>:6</small></code></p><p>辞書に共有情報がある場合、関連する修正ペアを構成。</p>
+</article></div></details>
+<details class="sub"><summary>C　発火してよいか確認</summary><div class="sub-body">
+<article class="unit"><h4>発火条件</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py">model.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py#L78">Result.fires<small>:78</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py#L92">Result.candidate_block_reason<small>:92</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py#L83">Result.candidate_required_count<small>:83</small></code></p><p>誤字検出、最良候補、点数、必要観測数、数字を失う修正の禁止、登録語保護を確認。</p>
+</article>
+<article class="unit"><h4>過去の拒否</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/features/__init__.py">features/__init__.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/__init__.py#L36">Features.blocked<small>:36</small></code></p><p>ユーザーが拒否済みの修正を中断。</p>
+</article>
+<article class="unit"><h4>拒否ルール照合</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/features/rejection/__init__.py">features/rejection/__init__.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/rejection/__init__.py#L32">Feature.matches<small>:32</small></code></p><p>後続3文字までを保持しつつ登録済みの修正前後と比較。</p>
+</article>
+<article class="unit"><h4>動作モード</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L242">Service.consume<small>:242</small></code></p><p>観察モード・Backspace入力・見送り候補では修正送信を予約しない。</p>
+</article></div></details></div></details>
+<details class="node" id="plan"><summary><span class="num">04</span><span class="node-text"><strong>修正操作列の作成・予約</strong><span class="entry">make_plan</span></span><code class="file">planner.py / service.py</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">削除と再入力の手順を作り、送信を予約する。</p><p class="intro">修正後の文字列を決め、必要なBackspaceと再入力に変換してから、別スレッドへ送信予約する。</p>
+<article class="unit"><h4>操作列の作成</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/planner.py">planner.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/planner.py#L24">make_plan<small>:24</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/planner.py#L32">make_target_plan<small>:32</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/planner.py#L20">EditPlan.inputs<small>:20</small></code></p><p>修正先を組み立て、かな単位で削除・再入力して一致する操作列を探索。再現できなければ見送り。</p>
+</article>
+<article class="unit"><h4>ローマ字→かな</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/typing.py">typing.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/typing.py#L19">convert_typing_input<small>:19</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/typing.py#L65">delete_last_character<small>:65</small></code></p><p>WanaKanaと同梱ローマ字表を用いて、未確定文字を含む入力を再現。</p>
+</article>
+<article class="unit"><h4>送信予約</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L242">Service.consume<small>:242</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L134">Service._wake_worker<small>:134</small></code></p><p>GUI用イベントを発行してから、現在の入力番号と入力先を付けて予約。予約から5ms後が最早送信時刻。</p>
+</article>
+<article class="unit"><h4>別スレッドで待機</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L530">Service._work<small>:530</small></code></p><p>予約が存在するまで待機し、期限到達後も最新の予約を確認する。</p>
+</article>
+<article class="unit"><h4>待機の実装</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/deadline_wait.py">deadline_wait.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/deadline_wait.py#L113">create_waiter<small>:113</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/deadline_wait.py#L86">WindowsWaiter.wait_until<small>:86</small></code></p><p>Windowsの待機機構で期限または新しい入力による通知を待つ。</p>
+</article></div></details>
+<details class="node" id="send"><summary><span class="num">05</span><span class="node-text"><strong>キー送信・結果記録</strong><span class="entry">Service.execute</span></span><code class="file">service.py / monitor.py</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">入力先を再確認してキーを送り、結果を残す。</p><p class="intro">入口は <code>Service.execute</code>。入力先や状態が変わっていないことを確認しながら、操作列を実際に送信する。</p>
+<article class="unit"><h4>送信の可否</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L368">Service.valid<small>:368</small></code></p><p>入力番号・監視状態・モード・拒否条件・フォーカスの一致を確認。</p>
+</article>
+<article class="unit"><h4>実際にキーを送る</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L260">PynputSender.send<small>:260</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L235">_create_tagged_controller<small>:235</small></code></p><p>各キーの前と全送信後に可否を確認し、Backspaceと文字の押下／解放を送信。自分の入力には識別タグを付ける。</p>
+</article>
+<article class="unit"><h4>内部状態の更新</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L394">Service.execute<small>:394</small></code></p><p>送信完了後に登録語・内部バッファ・次の判定境界を更新。画面への反映そのものは未確認。</p>
+</article>
+<article class="unit"><h4>修正結果の発行</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L475">Service.log<small>:475</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L521">Service.publish<small>:521</small></code></p><p>履歴を作り、保存とGUIへの通知イベント発行を行う。</p>
+</article>
+<article class="unit"><h4>履歴の作成・保存</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/history.py">history.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/history.py#L47">make_entry<small>:47</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/history.py#L91">append<small>:91</small></code></p><p>修正前後・点数・判定・タイミング等をJSONL形式で保存。</p>
+</article>
+<details class="sub"><summary>失敗・中断した場合</summary><div class="sub-body">
+<article class="unit"><h4>送信中断</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L164">Service.recover_interrupted_send<small>:164</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L140">Service.boundary<small>:140</small></code></p><p>部分送信の可能性があれば文脈を破棄し、再送しない。入力区切りまで復帰を待つ。</p>
+</article>
+<article class="unit"><h4>例外による停止</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L217">Service.pause<small>:217</small></code></p><p>送信・記録エラー時に監視を停止して状態を通知。</p>
+</article>
+<article class="unit"><h4>自動再開</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L157">Service._resume_after_boundary<small>:157</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L242">Service.consume<small>:242</small></code></p><p>Enter・Space・Tab・クリック等の区切り、または別の対象入力先で復帰。</p>
+</article></div></details></div></details>
+<details class="node" id="review"><summary><span class="num">06</span><span class="node-text"><strong>修正後の追跡・次打鍵</strong><span class="entry">Service._reconsider</span></span><code class="file">reconsider.py / features/</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">修正直後の次の文字で、前回の判断を見直す。</p><p class="intro">次の物理キーで条件を満たしたとき、最初の修正だけを再評価する。後続記録はこれとは別の機能。</p>
+<article class="unit"><h4>再判定の入口</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L488">Service._reconsider<small>:488</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L242">Service.consume<small>:242</small></code></p><p>同じ入力先・修正直後の次の英小文字などの条件を確認。</p>
+</article>
+<article class="unit"><h4>維持／復元／差替</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/reconsider.py">reconsider.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/reconsider.py#L19">reconsider<small>:19</small></code></p><p>新しい文字の文脈との相性を比較し、元の修正だけを見直す。新たな誤字を同時に修正しない。</p>
+</article>
+<article class="unit"><h4>登録語を再保護</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py">registered_words.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L158">RegisteredWords.review<small>:158</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L126">RegisteredWords.blocks_change<small>:126</small></code></p><p>再判定で登録語を壊さないよう確認。</p>
+</article>
+<article class="unit"><h4>再送信</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/planner.py">planner.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/planner.py#L32">make_target_plan<small>:32</small></code></p><p>復元・差替の操作列を作り、04〜05と同じ送信経路へ戻る。</p>
+</article>
+<details class="sub"><summary>研究用の後続5打鍵記録（再判定とは独立）</summary><div class="sub-body">
+<article class="unit"><h4>記録の開始</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/features/__init__.py">features/__init__.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/__init__.py#L42">Features.sent<small>:42</small></code></p><p>修正結果を受け、拒否機能と後続記録へ渡す。</p>
+</article>
+<article class="unit"><h4>後続入力の収集</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py">features/followup/__init__.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py#L30">Feature.begin<small>:30</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py#L38">Feature.observe<small>:38</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py#L55">Feature.expire<small>:55</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py#L61">Feature.finish<small>:61</small></code></p><p>修正後最大5打鍵・30秒、または入力区切りまで収集。</p>
+</article>
+<article class="unit"><h4>記録の保存</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py">features/followup/__init__.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py#L26">Feature.persist<small>:26</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py#L68">Feature.describe<small>:68</small></code></p><p>修正ごとのJSONへ保存し、詳細画面に表示できる形式にする。</p>
+</article></div></details></div></details></div><p class="loop">修正直後の次打鍵は、条件がそろうと <a href="#state">02 入力状態の更新</a> から <a href="#review">06 再判定</a> に進みます。</p></section>
+<section class="group" id="modules" aria-labelledby="modules-title"><div class="group-head"><h2 id="modules-title">主処理の外にある機能</h2><span class="count">5 分類</span></div><p class="group-note">起動時、画面操作時、または入力処理と並行して動く機能です。</p><div class="tree">
+<details class="node" id="lifecycle"><summary><span class="num">A</span><span class="node-text"><strong>起動・常駐・終了</strong><span class="entry">app.main</span></span><code class="file">app.py / resident.py</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">起動から常駐、監視の終了まで。</p>
+<article class="unit"><h4>実行ファイルの入口</h4><p class="symbols"><code class="ref" title="packaging/launcher.py">packaging/launcher.py</code></p><p>通常起動時に <code>app.main()</code> を呼ぶ。</p>
+</article>
+<article class="unit"><h4>二重起動防止</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/app.py">app.py</code> · <code class="ref" title="AutoCorrectAppFuture/app.py#L66">main<small>:66</small></code> / <code class="ref" title="AutoCorrectAppFuture/app.py#L16">run_once<small>:16</small></code></p><p>Mutexで一つの常駐インスタンスに制限。再起動要求時は既存画面を開く。</p>
+</article>
+<article class="unit"><h4>設定・UI初期化</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L60">App.__init__<small>:60</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L364">App.reload<small>:364</small></code></p><p>保存設定を読み込み、UI・常駐・通知を用意し、別スレッドで辞書を読み込む。</p>
+</article>
+<article class="unit"><h4>モデルの接続</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L836">App.poll<small>:836</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L324">App._loaded<small>:324</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L351">App.start_once<small>:351</small></code></p><p>ロード結果を取得し、Service・追加機能を構成して監視開始を予約。</p>
+</article>
+<article class="unit"><h4>監視の開始／停止</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L705">App.start<small>:705</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L727">App.stop<small>:727</small></code></p><p>入力監視とサービスの起動・停止を統括。</p>
+</article>
+<article class="unit"><h4>リスナーと送信スレッド</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L200">FilteredMonitor.start<small>:200</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L219">FilteredMonitor.close<small>:219</small></code></p><p>pynputのキーボード・マウス監視を開始／終了。</p>
+</article>
+<article class="unit"><h4>送信処理の寿命</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L201">Service.start<small>:201</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L581">Service.close<small>:581</small></code></p><p>送信スレッドの開始・終了と記録終了。</p>
+</article>
+<article class="unit"><h4>常駐・既存画面</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/resident.py">resident.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/resident.py#L18">show_existing<small>:18</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/resident.py#L59">ResidentController.hide<small>:59</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/resident.py#L70">ResidentController.poll<small>:70</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/resident.py#L99">ResidentController.exit<small>:99</small></code></p><p>設定画面を閉じても常駐。トレイから再表示・終了できる。</p>
+</article></div></details>
+<details class="node" id="gui"><summary><span class="num">B</span><span class="node-text"><strong>GUI・設定画面</strong><span class="entry">App._ui</span></span><code class="file">gui.py / panels.py</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">設定・履歴・シミュレーションの画面。</p>
+<article class="unit"><h4>画面の組み立て</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L107">App._ui<small>:107</small></code></p><p>設定・履歴・分析・シミュレーションなどのウィジェットを配置。</p>
+</article>
+<article class="unit"><h4>折りたたみ部品</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/panels.py">panels.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/panels.py#L21">CollapsiblePanel.toggle<small>:21</small></code></p><p>各パネルの開閉を共通化。</p>
+</article>
+<article class="unit"><h4>イベント取り込み</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L836">App.poll<small>:836</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L813">App.accept_event<small>:813</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L774">App.render_display<small>:774</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L786">App.render_live<small>:786</small></code></p><p>約80ms間隔でサービスのイベントを取得し、画面へ反映。</p>
+</article>
+<article class="unit"><h4>判定設定</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L409">App.apply<small>:409</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L517">App.save<small>:517</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L528">App.defaults<small>:528</small></code></p><p>閾値・モード等を適用／保存／初期化。</p>
+</article>
+<article class="unit"><h4>修正履歴</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L660">App.load_history<small>:660</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L599">App.show_detail<small>:599</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L592">App.insert_row<small>:592</small></code></p><p>履歴一覧と選択した修正の詳細を表示。</p>
+</article>
+<article class="unit"><h4>シミュレーション</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L547">App.preview<small>:547</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L676">App.simulate<small>:676</small></code></p><p>手入力した文字列から候補判定を試す。実際のキー送信とは別。</p>
+</article>
+<article class="unit"><h4>タイミング解析</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/profiling.py">profiling.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/profiling.py#L34">summarize<small>:34</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/profiling.py#L148">format_timing<small>:148</small></code></p><p>フック、判定、待機、送信などの測定結果を整形。</p>
+</article></div></details>
+<details class="node" id="notify"><summary><span class="num">C</span><span class="node-text"><strong>ポップアップ・通知・トレイ</strong><span class="entry">Service.indicator_state</span></span><code class="file">notifications.py / status_icon.py</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">動作状態の表示と更新のお知らせ。</p>
+<article class="unit"><h4>動作状態</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L58">Service.indicator_state<small>:58</small></code></p><p>動作中／観察／停止／待機／エラーなどの状態を返す。</p>
+</article>
+<article class="unit"><h4>通知内容と遅延</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/notifications.py">notifications.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/notifications.py#L11">notification_content<small>:11</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/notifications.py#L42">DelayedNotifications.handle<small>:42</small></code></p><p>通常の修正通知は3秒遅延、再判定で不要になった通知を取消。拒否登録通知は即時。</p>
+</article>
+<article class="unit"><h4>トレイの表示</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/status_icon.py">status_icon.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/status_icon.py#L118">StatusIndicator.update<small>:118</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/status_icon.py#L154">StatusIndicator.notify<small>:154</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/status_icon.py#L394">WindowsTray.notify<small>:394</small></code></p><p>Windowsの通知領域に状態・バルーンを表示。</p>
+</article>
+<article class="unit"><h4>トレイ操作</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/status_icon.py">status_icon.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/status_icon.py#L271">WindowsTray._message<small>:271</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/status_icon.py#L320">WindowsTray.popup_menu<small>:320</small></code></p><p>Windowsメッセージの受信・トレイメニュー操作。</p>
+</article>
+<article class="unit"><h4>登録語のヒント</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/registration_hint.py">registration_hint.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/registration_hint.py#L46">RegistrationHint.show_for<small>:46</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/registration_hint.py#L73">RegistrationHint.hide<small>:73</small></code></p><p>登録操作の補助表示。</p>
+</article>
+<article class="unit"><h4>お知らせ・更新確認</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/notices.py">notices.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/notices.py#L41">Notices.__init__<small>:41</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/notices.py#L91">Notices.mark_viewed<small>:91</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/notices.py#L107">Notices.open_feedback<small>:107</small></code></p><p>お知らせ・フィードバックへの導線。</p>
+</article>
+<article class="unit"><h4>更新通知</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/update_notice.py">update_notice.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/update_notice.py#L22">find_update<small>:22</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/update_notice.py#L57">UpdateNotice.tick<small>:57</small></code></p><p>更新情報を確認し通知する。</p>
+</article>
+<article class="unit"><h4>利用後の案内・終了通知</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/engagement.py">engagement.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/engagement.py#L85">FeedbackReminder.tick<small>:85</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/engagement.py#L123">exit_notification<small>:123</small></code></p><p>利用時間等に応じた案内と終了時の通知。</p>
+</article></div></details>
+<details class="node" id="settings"><summary><span class="num">D</span><span class="node-text"><strong>個別設定・拒否・データ</strong><span class="entry">Settings.load</span></span><code class="file">model.py / learning_log.py</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">辞書・登録語・拒否ルール・学習ログ。</p>
+<details class="sub"><summary>設定・モデルの読込と保存</summary><div class="sub-body">
+<article class="unit"><h4>保存先</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/references.py">references.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/references.py#L24">within<small>:24</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/references.py#L20">learning_log_root<small>:20</small></code></p><p>パッケージの読み取り用リソースとユーザーデータを分離。通常のEXEでは <code>%LOCALAPPDATA%/IPPO Future</code> に保存。</p>
+</article>
+<article class="unit"><h4>設定ファイル</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py">model.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py#L42">Settings.load<small>:42</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py#L50">Settings.save<small>:50</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py#L24">Settings.__post_init__<small>:24</small></code></p><p>設定JSONの読込・検証・置換保存。</p>
+</article>
+<article class="unit"><h4>辞書ロード</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py">detector.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L44">FutureDetector.load<small>:44</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L18">FutureDetector.__init__<small>:18</small></code></p><p>manifestのハッシュを検証しstatistics.json.gzを読み、文字統計・観測値・候補辞書を準備。</p>
+</article>
+<article class="unit"><h4>辞書の確率モデル</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py">statistics.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L8">CharacterModel.__init__<small>:8</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L46">TwoSidedModel.__init__<small>:46</small></code></p><p>カウントに基づく文脈確率・左右統計を初期化。</p>
+</article></div></details>
+<details class="sub"><summary>ユーザーからの調整</summary><div class="sub-body">
+<article class="unit"><h4>登録語の追加／削除</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L448">App.add_registered_word<small>:448</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L457">App.remove_registered_word<small>:457</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L429">App.save_registered_words<small>:429</small></code></p><p>誤修正したくない単語を設定に保存。</p>
+</article>
+<article class="unit"><h4>登録語の検証</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py">registered_words.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L8">validate_words<small>:8</small></code></p><p>入力を検証し保護条件に利用。</p>
+</article>
+<article class="unit"><h4>登録欄の入力補助</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/roman_entry.py">roman_entry.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/roman_entry.py#L27">RomanEntry.accepts<small>:27</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/roman_entry.py#L35">RomanEntry._disable_ime<small>:35</small></code></p><p>ローマ字登録用の入力制限。</p>
+</article>
+<article class="unit"><h4>拒否の操作</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L613">App.reject_latest<small>:613</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L619">App.reject_selected<small>:619</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L629">App.rejection_list<small>:629</small></code></p><p>修正を指定して拒否登録・解除を行う。Ctrl+Alt+Rでも可能。</p>
+</article>
+<article class="unit"><h4>拒否の保存</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/features/__init__.py">features/__init__.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/__init__.py#L88">Features.reject<small>:88</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/__init__.py#L104">Features.remove_rejection<small>:104</small></code></p><p>拒否ルールを管理し、送信予約を無効化する経路はService.feature。</p>
+</article>
+<article class="unit"><h4>拒否ルールの実装</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/features/rejection/__init__.py">features/rejection/__init__.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/rejection/__init__.py#L50">Feature.add<small>:50</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/rejection/__init__.py#L46">Feature.save<small>:46</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/rejection/__init__.py#L65">Feature.remove<small>:65</small></code></p><p>修正前後の末尾文字列をルールJSONに保存。統計辞書自体は変更しない。</p>
+</article></div></details>
+<details class="sub"><summary>学習ログ・研究用エクスポート</summary><div class="sub-body">
+<article class="unit"><h4>記録ON/OFF</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L473">App.toggle_learning_log<small>:473</small></code></p><p>保存設定を切り替える。</p>
+</article>
+<article class="unit"><h4>入力と自動修正の区別</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/learning_log.py">learning_log.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/learning_log.py#L74">LearningLog.key<small>:74</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/learning_log.py#L101">LearningLog.auto_send<small>:101</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/learning_log.py#L69">LearningLog.boundary<small>:69</small></code></p><p>対象入力、入力区切り、自動送信開始・終了を別イベントとして記録。対象外のキー内容は保存しない。</p>
+</article>
+<article class="unit"><h4>非同期ファイル保存</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/learning_log.py">learning_log.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/learning_log.py#L37">LearningLog._offer<small>:37</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/learning_log.py#L115">LearningLog._write<small>:115</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/learning_log.py#L107">LearningLog.close<small>:107</small></code></p><p>キューから別スレッドで記録し、上限等に応じてファイル分割。</p>
+</article>
+<article class="unit"><h4>記録のエクスポート画面</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export_ui.py">research_export_ui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export_ui.py#L156">ExportPanel.start_export<small>:156</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export_ui.py#L192">ExportPanel.poll<small>:192</small></code></p><p>選択した研究ログの出力・進捗表示を担当。</p>
+</article>
+<article class="unit"><h4>エクスポート実処理</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export.py">research_export.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export.py#L184">scan_sessions<small>:184</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export.py#L215">filter_sessions<small>:215</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export.py#L234">write_export<small>:234</small></code></p><p>セッションを走査・選別し、提出用の出力を生成。</p>
+</article></div></details><p class="note">この配布版では同梱辞書を読み込み、ログ・登録語・拒否ルールを保存します。ログから新しい辞書を作る学習処理は別工程です。</p></div></details>
+<details class="node" id="package"><summary><span class="num">E</span><span class="node-text"><strong>配布・インストーラ</strong><span class="entry">packaging/sync_source.py</span></span><code class="file">packaging/ / installer/</code><span class="chev" aria-hidden="true"></span></summary>
+<div class="body"><p class="purpose">配布用ソースの準備からインストーラの作成まで。</p>
+<article class="unit"><h4>配布用ソース同期</h4><p class="symbols"><code class="ref" title="packaging/sync_source.py">packaging/sync_source.py</code> · <code class="ref" title="packaging/sync_source.py#L52">main<small>:52</small></code> / <code class="ref" title="packaging/sync_source.py#L18">adapt<small>:18</small></code></p><p>開発版から配布用スナップショットへ同期し、配布用に適応する。</p>
+</article>
+<article class="unit"><h4>公開ビルド準備</h4><p class="symbols"><code class="ref" title="packaging/prepare_public_release.py">packaging/prepare_public_release.py</code> · <code class="ref" title="packaging/prepare_public_release.py#L13">main<small>:13</small></code></p><p>スナップショットのハッシュを検証し、公開版5.0.0の独立した作業ディレクトリを作る。</p>
+</article>
+<article class="unit"><h4>EXE化</h4><p class="symbols"><code class="ref" title="packaging/IPPOFuture.spec">packaging/IPPOFuture.spec</code></p><p>PyInstallerでランチャー・Python依存・辞書等を同梱。</p>
+</article>
+<article class="unit"><h4>インストーラ生成</h4><p class="symbols"><code class="ref" title="installer/build_installer.py">installer/build_installer.py</code> · <code class="ref" title="installer/build_installer.py#L64">build<small>:64</small></code></p><p>検証済みのバンドルを用いてインストーラを作成。</p>
+</article>
+<article class="unit"><h4>インストール・更新</h4><p class="symbols"><code class="ref" title="installer/IPPOFuture.iss">installer/IPPOFuture.iss</code></p><p>Inno Setupの <code>PrepareToInstall</code> / <code>ReplacementReady</code> で旧EXEの置換可否を確認。<code>[Files]</code>・<code>[Icons]</code>・<code>[Registry]</code> で本体、ショートカット、自動起動を設定。</p>
+</article>
+<article class="unit"><h4>二重起動対策との連携</h4><p><code class="ref" title="installer/IPPOFuture.iss">installer/IPPOFuture.iss</code> の <code>AppMutexName</code> と <code class="ref" title="AutoCorrectAppFuture/app.py">app.py</code> · <code class="ref" title="AutoCorrectAppFuture/app.py#L16">run_once<small>:16</small></code> が同系統の起動ロックを使う。</p>
+</article>
+<article class="unit"><h4>配布物検証</h4><p class="symbols"><code class="ref" title="packaging/verify_public_artifact.py">packaging/verify_public_artifact.py</code></p><p>公開アーカイブの構造・内容を検証する。</p>
+</article></div></details></div></section>
+<p class="empty" hidden>一致する項目がありません。短い語やファイル名でも検索できます。</p>
+</div></div>
+<footer><span>RollDuck · Windows</span><span>参照実装　2026年11月24日同期版</span></footer>
+</main>
+<script>const all = (root, selector) => Array.from(root.querySelectorAll(selector));
+const nodes = all(document, '.node');
+const groups = all(document, '.group');
+const subgroups = all(document, '.sub');
+const input = document.querySelector('#query');
+const clear = document.querySelector('.clear');
+const statusLine = document.querySelector('#results');
+const empty = document.querySelector('.empty');
+const navLinks = all(document, '.sidebar a');
+let savedOpen = null;
+
+function words(value) {
+  return value.normalize('NFKC').toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+}
+function matches(element, terms) {
+  const text = element.textContent.normalize('NFKC').toLocaleLowerCase();
+  return terms.every(term => text.includes(term));
+}
+function showAnchor(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  if (target.matches('.node')) target.open = true;
+  navLinks.forEach(link => {
+    if (link.hash === '#' + id) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  target.scrollIntoView({block:'start'});
+}
+function filter() {
+  const terms = words(input.value);
+  const filtering = terms.length > 0;
+  let count = 0;
+  if (filtering && !savedOpen) savedOpen = new Set([...nodes, ...subgroups].filter(item => item.open));
+  for (const node of nodes) {
+    const whole = filtering && matches(node.querySelector('summary'), terms);
+    let hit = whole;
+    for (const unit of all(node, '.unit, .intro, .note, .purpose')) {
+      unit.hidden = filtering && !whole && !matches(unit, terms);
+      if (!unit.hidden) hit = true;
+    }
+    for (const sub of all(node, '.sub')) {
+      const titleHit = filtering && matches(sub.querySelector('summary'), terms);
+      if (titleHit) all(sub, '.unit').forEach(unit => { unit.hidden = false; });
+      sub.hidden = filtering && !whole && !titleHit && !sub.querySelector('.unit:not([hidden])');
+      if (filtering) sub.open = !sub.hidden;
+      else if (savedOpen) sub.open = savedOpen.has(sub);
+      if (!sub.hidden) hit = true;
+    }
+    node.hidden = filtering && !hit;
+    if (filtering) node.open = hit;
+    else if (savedOpen) node.open = savedOpen.has(node);
+    if (!node.hidden) count++;
+  }
+  if (!filtering) savedOpen = null;
+  groups.forEach(group => { group.hidden = !group.querySelector('.node:not([hidden])'); });
+  clear.hidden = !filtering;
+  empty.hidden = !filtering || count > 0;
+  statusLine.textContent = filtering ? '該当する分類　' + count + ' / ' + nodes.length : '';
+}
+function clearQuery() {
+  input.value = '';
+  filter();
+}
+input.addEventListener('input', filter);
+clear.addEventListener('click', () => { clearQuery(); input.focus(); });
+input.addEventListener('keydown', event => {
+  if (event.key === 'Escape') clearQuery();
+});
+function followHash() {
+  if (words(input.value).length) clearQuery();
+  showAnchor(location.hash.slice(1));
+}
+window.addEventListener('hashchange', followHash);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (link && link.hash === location.hash) followHash();
+});
+document.querySelector('.search-tools').hidden = false;
+if (location.hash) followHash();
+</script>
+</body>
+</html>
