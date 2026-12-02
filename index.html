@@ -44,7 +44,7 @@
 <p id="results" role="status" aria-live="polite"></p>
 
 <section class="group" id="flow" aria-labelledby="flow-title"><div class="group-head"><h2 id="flow-title">1打鍵ごとの処理</h2><span class="count">6 ステップ</span></div><p class="group-note">修正が必要なときは、判定からキー送信へ進みます。</p><div class="tree">
-<details class="node" id="input"><summary><span class="num">01</span><span class="node-text"><strong>キー入力の受付</strong><span class="entry">FilteredMonitor.win32_event_filter</span></span><code class="file">monitor.py</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="input"><summary><span class="num">01</span><span class="node-text"><strong>キー入力の受付</strong><span class="entry">FilteredMonitor.win32_event_filter</span></span><code class="file" title="入口のファイル">monitor.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">入力フックで物理キーを受け取る。</p><p class="intro">入口は <code>FilteredMonitor.win32_event_filter</code>。Windowsのキーボードフックで取得した入力を、通常のキーコールバックへ渡す。</p>
 <article class="unit"><h4>入力を捕まえる</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L105">FilteredMonitor.win32_event_filter<small>:105</small></code></p><p>物理キー・押下状態・リピートを取得し、入力ごとに番号を更新。自動送信のキーは分離する。</p>
 </article>
@@ -63,7 +63,7 @@
 </article>
 <article class="unit"><h4>クリック・スクロール</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L196">FilteredMonitor.on_click<small>:196</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L200">FilteredMonitor.start<small>:200</small></code></p><p>入力区切りとして文脈をリセット。</p>
 </article></div></details></div></details>
-<details class="node" id="state"><summary><span class="num">02</span><span class="node-text"><strong>入力状態の更新</strong><span class="entry">Service.consume</span></span><code class="file">service.py</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="state"><summary><span class="num">02</span><span class="node-text"><strong>入力状態の更新</strong><span class="entry">Service.consume</span></span><code class="file" title="入口のファイル">service.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">入力途中のローマ字列を更新する。</p><p class="intro">入口は <code>Service.consume</code>。画面を直接読み取るのではなく、これまでのローマ字入力を内部バッファ <code>self.text</code> として保持する。</p>
 <article class="unit"><h4>送信予約を無効化</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L127">Service.activity<small>:127</small></code></p><p>新しいキーや区切りで古い予約を取り消す（01のフックからも呼ばれる）。</p>
 </article>
@@ -77,7 +77,7 @@
 </article>
 <article class="unit"><h4>文脈の破棄</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L140">Service.boundary<small>:140</small></code></p><p>内部文字列、登録語の状態、修正予約、再判定情報を破棄。</p>
 </article></div></details>
-<details class="node" id="detect"><summary><span class="num">03</span><span class="node-text"><strong>誤字の検出・候補判定</strong><span class="entry">RegisteredWords.inspect</span></span><code class="file">detector.py / statistics.py</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="detect"><summary><span class="num">03</span><span class="node-text"><strong>誤字の検出・候補判定</strong><span class="entry">RegisteredWords.inspect</span></span><code class="file" title="入口のファイル">registered_words.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">入力の末尾付近から誤字と修正先を探す。</p><p class="intro">入口は <code>RegisteredWords.inspect</code> → <code>FutureDetector.inspect_live</code> → <code>FutureDetector.inspect</code>。登録語以降の入力を調べ、誤字候補を1つ選ぶ。</p>
 <details class="sub"><summary>A　候補箇所の発見</summary><div class="sub-body">
 <article class="unit"><h4>登録語保護</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py">registered_words.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L143">RegisteredWords.inspect<small>:143</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L120">RegisteredWords.blocks<small>:120</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L27">rebase<small>:27</small></code></p><p>保護境界を越えない範囲で判定し、候補位置を元の文字列に戻す。</p>
@@ -106,7 +106,7 @@
 </article>
 <article class="unit"><h4>動作モード</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L242">Service.consume<small>:242</small></code></p><p>観察モード・Backspace入力・見送り候補では修正送信を予約しない。</p>
 </article></div></details></div></details>
-<details class="node" id="plan"><summary><span class="num">04</span><span class="node-text"><strong>修正操作列の作成・予約</strong><span class="entry">make_plan</span></span><code class="file">planner.py / service.py</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="plan"><summary><span class="num">04</span><span class="node-text"><strong>修正操作列の作成・予約</strong><span class="entry">make_plan</span></span><code class="file" title="入口のファイル">planner.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">削除と再入力の手順を作り、送信を予約する。</p><p class="intro">修正後の文字列を決め、必要なBackspaceと再入力に変換してから、別スレッドへ送信予約する。</p>
 <article class="unit"><h4>操作列の作成</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/planner.py">planner.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/planner.py#L24">make_plan<small>:24</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/planner.py#L32">make_target_plan<small>:32</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/planner.py#L20">EditPlan.inputs<small>:20</small></code></p><p>修正先を組み立て、かな単位で削除・再入力して一致する操作列を探索。再現できなければ見送り。</p>
 </article>
@@ -118,7 +118,7 @@
 </article>
 <article class="unit"><h4>待機の実装</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/deadline_wait.py">deadline_wait.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/deadline_wait.py#L113">create_waiter<small>:113</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/deadline_wait.py#L86">WindowsWaiter.wait_until<small>:86</small></code></p><p>Windowsの待機機構で期限または新しい入力による通知を待つ。</p>
 </article></div></details>
-<details class="node" id="send"><summary><span class="num">05</span><span class="node-text"><strong>キー送信・結果記録</strong><span class="entry">Service.execute</span></span><code class="file">service.py / monitor.py</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="send"><summary><span class="num">05</span><span class="node-text"><strong>キー送信・結果記録</strong><span class="entry">Service.execute</span></span><code class="file" title="入口のファイル">service.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">入力先を再確認してキーを送り、結果を残す。</p><p class="intro">入口は <code>Service.execute</code>。入力先や状態が変わっていないことを確認しながら、操作列を実際に送信する。</p>
 <article class="unit"><h4>送信の可否</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L368">Service.valid<small>:368</small></code></p><p>入力番号・監視状態・モード・拒否条件・フォーカスの一致を確認。</p>
 </article>
@@ -137,7 +137,7 @@
 </article>
 <article class="unit"><h4>自動再開</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L157">Service._resume_after_boundary<small>:157</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L242">Service.consume<small>:242</small></code></p><p>Enter・Space・Tab・クリック等の区切り、または別の対象入力先で復帰。</p>
 </article></div></details></div></details>
-<details class="node" id="review"><summary><span class="num">06</span><span class="node-text"><strong>修正後の追跡・次打鍵</strong><span class="entry">Service._reconsider</span></span><code class="file">reconsider.py / features/</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="review"><summary><span class="num">06</span><span class="node-text"><strong>修正後の追跡・次打鍵</strong><span class="entry">Service._reconsider</span></span><code class="file" title="入口のファイル">service.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">修正直後の次の文字で、前回の判断を見直す。</p><p class="intro">次の物理キーで条件を満たしたとき、最初の修正だけを再評価する。後続記録はこれとは別の機能。</p>
 <article class="unit"><h4>再判定の入口</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L488">Service._reconsider<small>:488</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L242">Service.consume<small>:242</small></code></p><p>同じ入力先・修正直後の次の英小文字などの条件を確認。</p>
 </article>
@@ -155,7 +155,7 @@
 <article class="unit"><h4>記録の保存</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py">features/followup/__init__.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py#L26">Feature.persist<small>:26</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/features/followup/__init__.py#L68">Feature.describe<small>:68</small></code></p><p>修正ごとのJSONへ保存し、詳細画面に表示できる形式にする。</p>
 </article></div></details></div></details></div><p class="loop">修正直後の次打鍵は、条件がそろうと <a href="#state">02 入力状態の更新</a> から <a href="#review">06 再判定</a> に進みます。</p></section>
 <section class="group" id="modules" aria-labelledby="modules-title"><div class="group-head"><h2 id="modules-title">主処理の外にある機能</h2><span class="count">5 分類</span></div><p class="group-note">起動時、画面操作時、または入力処理と並行して動く機能です。</p><div class="tree">
-<details class="node" id="lifecycle"><summary><span class="num">A</span><span class="node-text"><strong>起動・常駐・終了</strong><span class="entry">app.main</span></span><code class="file">app.py / resident.py</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="lifecycle"><summary><span class="num">A</span><span class="node-text"><strong>起動・常駐・終了</strong><span class="entry">app.main</span></span><code class="file" title="入口のファイル">app.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">起動から常駐、監視の終了まで。</p>
 <article class="unit"><h4>実行ファイルの入口</h4><p class="symbols"><code class="ref" title="packaging/launcher.py">packaging/launcher.py</code></p><p>通常起動時に <code>app.main()</code> を呼ぶ。</p>
 </article>
@@ -173,7 +173,7 @@
 </article>
 <article class="unit"><h4>常駐・既存画面</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/resident.py">resident.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/resident.py#L18">show_existing<small>:18</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/resident.py#L59">ResidentController.hide<small>:59</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/resident.py#L70">ResidentController.poll<small>:70</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/resident.py#L99">ResidentController.exit<small>:99</small></code></p><p>設定画面を閉じても常駐。トレイから再表示・終了できる。</p>
 </article></div></details>
-<details class="node" id="gui"><summary><span class="num">B</span><span class="node-text"><strong>GUI・設定画面</strong><span class="entry">App._ui</span></span><code class="file">gui.py / panels.py</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="gui"><summary><span class="num">B</span><span class="node-text"><strong>GUI・設定画面</strong><span class="entry">App._ui</span></span><code class="file" title="入口のファイル">gui.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">設定・履歴・シミュレーションの画面。</p>
 <article class="unit"><h4>画面の組み立て</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L107">App._ui<small>:107</small></code></p><p>設定・履歴・分析・シミュレーションなどのウィジェットを配置。</p>
 </article>
@@ -189,7 +189,7 @@
 </article>
 <article class="unit"><h4>タイミング解析</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/profiling.py">profiling.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/profiling.py#L34">summarize<small>:34</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/profiling.py#L148">format_timing<small>:148</small></code></p><p>フック、判定、待機、送信などの測定結果を整形。</p>
 </article></div></details>
-<details class="node" id="notify"><summary><span class="num">C</span><span class="node-text"><strong>ポップアップ・通知・トレイ</strong><span class="entry">Service.indicator_state</span></span><code class="file">notifications.py / status_icon.py</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="notify"><summary><span class="num">C</span><span class="node-text"><strong>ポップアップ・通知・トレイ</strong><span class="entry">Service.indicator_state</span></span><code class="file" title="入口のファイル">service.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">動作状態の表示と更新のお知らせ。</p>
 <article class="unit"><h4>動作状態</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L58">Service.indicator_state<small>:58</small></code></p><p>動作中／観察／停止／待機／エラーなどの状態を返す。</p>
 </article>
@@ -207,7 +207,7 @@
 </article>
 <article class="unit"><h4>利用後の案内・終了通知</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/engagement.py">engagement.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/engagement.py#L85">FeedbackReminder.tick<small>:85</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/engagement.py#L123">exit_notification<small>:123</small></code></p><p>利用時間等に応じた案内と終了時の通知。</p>
 </article></div></details>
-<details class="node" id="settings"><summary><span class="num">D</span><span class="node-text"><strong>個別設定・拒否・データ</strong><span class="entry">Settings.load</span></span><code class="file">model.py / learning_log.py</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="settings"><summary><span class="num">D</span><span class="node-text"><strong>個別設定・拒否・データ</strong><span class="entry">Settings.load</span></span><code class="file" title="入口のファイル">model.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">辞書・登録語・拒否ルール・学習ログ。</p>
 <details class="sub"><summary>設定・モデルの読込と保存</summary><div class="sub-body">
 <article class="unit"><h4>保存先</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/references.py">references.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/references.py#L24">within<small>:24</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/references.py#L20">learning_log_root<small>:20</small></code></p><p>パッケージの読み取り用リソースとユーザーデータを分離。通常のEXEでは <code>%LOCALAPPDATA%/IPPO Future</code> に保存。</p>
@@ -242,7 +242,7 @@
 </article>
 <article class="unit"><h4>エクスポート実処理</h4><p class="symbols"><code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export.py">research_export.py</code> · <code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export.py#L184">scan_sessions<small>:184</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export.py#L215">filter_sessions<small>:215</small></code> / <code class="ref" title="AutoCorrectAppFuture/ippo_future/research_export.py#L234">write_export<small>:234</small></code></p><p>セッションを走査・選別し、提出用の出力を生成。</p>
 </article></div></details><p class="note">この配布版では同梱辞書を読み込み、ログ・登録語・拒否ルールを保存します。ログから新しい辞書を作る学習処理は別工程です。</p></div></details>
-<details class="node" id="package"><summary><span class="num">E</span><span class="node-text"><strong>配布・インストーラ</strong><span class="entry">packaging/sync_source.py</span></span><code class="file">packaging/ / installer/</code><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="package"><summary><span class="num">E</span><span class="node-text"><strong>配布・インストーラ</strong><span class="entry">main</span></span><code class="file" title="入口のファイル">packaging/sync_source.py</code><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><p class="purpose">配布用ソースの準備からインストーラの作成まで。</p>
 <article class="unit"><h4>配布用ソース同期</h4><p class="symbols"><code class="ref" title="packaging/sync_source.py">packaging/sync_source.py</code> · <code class="ref" title="packaging/sync_source.py#L52">main<small>:52</small></code> / <code class="ref" title="packaging/sync_source.py#L18">adapt<small>:18</small></code></p><p>開発版から配布用スナップショットへ同期し、配布用に適応する。</p>
 </article>
