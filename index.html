@@ -97,6 +97,15 @@
 .unit-example .out .io-kind{color:#224f42;border-color:#abc1b4;background:#e4eee7}
 
 .unit:target{outline:2px solid #a7c9b6;outline-offset:5px;border-radius:3px}
+#input-conditions .sub-body{
+  margin-inline-start:0;border-inline-start:0;
+  padding:clamp(.5rem,1.4vw,1rem);
+}
+#input-conditions .unit{
+  border:1.5px solid #a7c5b3;border-radius:.5rem;
+  background:#fff;margin:.85rem 0 0;padding:.65rem clamp(.6rem,1.4vw,1rem) .8rem;
+}
+#input-conditions .unit:target{outline:0}
 .unit .symbols{
   display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem .85rem;
   color:var(--muted);margin:.72rem 0 0;padding-inline-start:.65rem;
@@ -167,7 +176,7 @@
 </article>
 <article class="unit" data-alias="入力を整理する"><header class="unit-heading"><h4>長押しやショートカットを通常の打鍵から外す</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">長押しも修飾キーもない t</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">allowed = True と打鍵記録を渡す</span></span></span></span><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code></span><span class="ref-group"><span class="ref-label">定義</span><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L147">FilteredMonitor.on_press<small>147行</small></code></span></p><p class="unit-description">記録を構成し、入力先と修飾キーを調べて <code>Service.consume</code> へ渡す。</p>
 </article>
-<details class="sub"><summary>対象となる入力の条件</summary><div class="sub-body"><dl class="chapter-note"><div><dt>ねらい</dt><dd>日本語を入力している欄だけを判定対象にする。</dd></div><div><dt>なかったら</dt><dd>ショートカットや英字の名前まで、日本語の誤字として扱うおそれがある。</dd></div><div><dt>初出の目安</dt><dd>日本語入力の選別はv0期。外部からの自動入力の扱いは10月27日のv3 α2、Shift英字の保護は11月24日のv5。</dd></div></dl>
+<details class="sub" id="input-conditions"><summary>対象となる入力の条件</summary><div class="sub-body"><dl class="chapter-note"><div><dt>ねらい</dt><dd>日本語を入力している欄だけを判定対象にする。</dd></div><div><dt>なかったら</dt><dd>ショートカットや英字の名前まで、日本語の誤字として扱うおそれがある。</dd></div><div><dt>初出の目安</dt><dd>日本語入力の選別はv0期。外部からの自動入力の扱いは10月27日のv3 α2、Shift英字の保護は11月24日のv5。</dd></div></dl>
 <article class="unit" id="ime-filter" data-alias="キーボード配列・IME"><header class="unit-heading"><h4>日本語配列以外の打鍵と、IMEオフの打鍵を除く</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">t を押したとき</span><span class="io-line"><code>get_key_layout()</code> → <code>&quot;0x4110411&quot;</code>（日本語配列）</span><span class="io-line"><code>get_ime_open()</code> → <code>True</code>（IMEオン）</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">打鍵 t が条件を通る</span><span class="io-line"><code>Log_edit.add(data)</code> が t の記録を一時リストに1件追加</span></span></span></span><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><code class="ref" title="AutoCorrectAppFuture/ippo_future/logger_filter.py">logger_filter.py</code></span><span class="ref-group"><span class="ref-label">定義</span><code class="ref" title="AutoCorrectAppFuture/ippo_future/logger_filter.py#L88">get_key_layout<small>88行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/logger_filter.py#L105">get_ime_open<small>105行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/logger_filter.py#L58">Log_edit.add<small>58行</small></code></span></p><p class="unit-description">渡す記録の抜粋　<code>data[&quot;key_layout&quot;] = &quot;0x4110411&quot;</code>、<code>data[&quot;ime_open&quot;] = True</code>。同じ配列でも、IMEを切ると後者が <code>False</code> になり、t は追加されない。</p>
 </article>
 <article class="unit" data-alias="入力先の取得"><header class="unit-heading"><h4>パスワード欄やRollDuck自身への入力を除く</h4><span class="case">分岐例</span></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">パスワード用と判別できる入力欄で</span><span class="io-line"><code>WindowContext.current()</code></span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line"><code>None</code>（自動修正の対象外）</span></span></span></span><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code></span><span class="ref-group"><span class="ref-label">定義</span><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L52">WindowContext.current<small>52行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L67">WindowContext.modified<small>67行</small></code></span></p><p class="unit-description">フォーカス・プロセス・配列を確認。自アプリ、検出できるパスワード用Edit欄、修飾キーなどを除外。</p>
