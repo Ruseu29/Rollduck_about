@@ -183,6 +183,38 @@ html{scroll-padding-top:calc(var(--reading-height,2.8rem) + .35rem)}
   .unit-heading{grid-template-columns:minmax(0,1fr);row-gap:.25rem}
   .op-key{gap:.15rem .85rem}
 }
+/* An addition on paper: aligned contributions, one calculation in view. */
+.score-sheet{--score-ink:#1d5546}
+.score-controls{display:flex;align-items:baseline;flex-wrap:wrap;gap:.5rem 1.45rem;margin:1rem 0 .8rem}
+.score-controls label{display:inline-flex;align-items:center;gap:.4rem;font-size:.875rem;color:var(--muted)}
+.score-controls select{font:inherit;color:var(--ink);background:#fff;border:1px solid #aabdb2;border-radius:.3rem;padding:.24rem .32rem;max-width:100%}
+.score-controls select:focus-visible{outline:3px solid #247caa;outline-offset:2px}
+.score-input,.score-total{display:flex;align-items:baseline;gap:.65rem}
+.score-input{flex-wrap:wrap;margin:.9rem 0 1rem}
+.score-sheet .score-input code{font:600 1rem/1.5 var(--mono);color:var(--ink);overflow-wrap:anywhere}
+.score-ledger-label,.score-ledger button,.score-total{display:flex;justify-content:space-between;gap:.6rem}
+.score-ledger-label{padding:.15rem .6rem;color:var(--muted);font-size:.8rem}
+.score-ledger button{width:100%;align-items:baseline;text-align:left;background:transparent;border:0;border-inline-start:3px solid transparent;border-radius:0;padding:.43rem .55rem;color:var(--ink);line-height:1.5}
+.score-ledger button:hover{background:#f2f6f3}
+.score-ledger button[aria-pressed="true"]{border-inline-start-color:var(--score-ink);background:#edf4ef;font-weight:650}
+.score-ledger button:focus-visible{outline-offset:-2px}
+.score-digits,.score-total strong,.score-work dd,.score-equation{font-variant-numeric:tabular-nums}
+.score-total{align-items:baseline;border-top:1px solid #9eb3a7;padding:.56rem .6rem 0;font-size:.9rem}
+.score-total strong{font-size:1.08rem}
+.score-work{margin:1.2rem .6rem .2rem;line-height:1.65}
+.score-work h5{margin:0 0 .45rem;font-size:.94rem;color:var(--score-ink)}
+.score-work dl,.score-work dd{margin:0}
+.score-work dl>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:.05rem .8rem;margin:.2rem 0}
+.score-work dt{min-width:8rem;color:var(--muted);font-size:.87rem}
+.score-work dd{font-size:.94rem;overflow-wrap:anywhere}
+.score-sheet .score-equation{margin:.5rem 0 0;font-weight:650;font-size:.96rem;overflow-wrap:anywhere}
+@container subchapter (max-width:28rem){
+  .score-work{margin-inline:.15rem}
+  .score-work dl>div{display:block;margin:.4rem 0}
+  .score-controls{gap:.45rem .9rem}
+}
+@media(pointer:coarse){.score-ledger button{min-height:44px}}
+
 </style>
 </head>
 <body>
@@ -245,7 +277,7 @@ html{scroll-padding-top:calc(var(--reading-height,2.8rem) + .35rem)}
 </article>
 <article class="unit" data-alias="文脈の破棄" id="op-02-2c" data-former-case="分岐例"><header class="unit-heading"><span class="op-number branch" role="img" aria-label="02-2c 場合分け" title="場合分け"><span aria-hidden="true">◇</span> 02-2c</span><h4>入力欄を移ったら、前の欄の文字を忘れる</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line"><code>arigt</code> の途中で別の入力欄をクリック</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">前の <code>arigt</code> と修正予約を消す</span></span></span></span><div class="implementation"><div class="call-examples"><span class="ref-label">実装例</span><ul><li><code>self.text = &quot;&quot;</code>、<code>self.pending = None</code></li></ul></div><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L140">Service.boundary<small>140行</small></code></span></span></p><p class="unit-description">内部文字列、登録語の状態、修正予約、再判定情報を破棄。</p></div>
 </article></div></details>
-<details class="node" id="detect"><summary><span class="num">03</span><span class="node-text"><strong>誤字の検出・候補判定</strong><span class="flow-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">arigt</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">arigat（9.504点）</span></span></span></span><span class="entry"><span class="entry-label">入口</span><code>registered_words.py</code> <code>RegisteredWords.inspect</code></span></span><span class="chev" aria-hidden="true"></span></summary>
+<details class="node" id="detect"><summary><span class="num">03</span><span class="node-text"><strong>誤字の検出・候補判定</strong><span class="flow-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">arigt</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">arigat（<a href="#score">9.504点の内訳</a>）</span></span></span></span><span class="entry"><span class="entry-label">入口</span><code>registered_words.py</code> <code>RegisteredWords.inspect</code></span></span><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><dl class="chapter-note"><div><dt>ねらい</dt><dd>arigt のどこが珍しいかを探し、そこに a を足すと自然になるかを調べる。</dd></div><div><dt>なかったら</dt><dd>珍しいという理由だけで直すと、わざと打った人名や固有名詞も変わってしまう。</dd></div><div><dt>初出の目安</dt><dd>2026年10月18日頃 · v0（0.1.0-preview.1）で確認</dd></div></dl><p class="intro">入口は <code>RegisteredWords.inspect</code> → <code>FutureDetector.inspect_live</code> → <code>FutureDetector.inspect</code>。登録語以降の入力を調べ、誤字候補を1つ選ぶ。</p>
 <details class="sub" id="op-03-1"><summary data-alias="A　どの文字が怪しいか探す A　候補箇所の発見"><span class="op-number step" role="img" aria-label="03-1 手順" title="手順"><span aria-hidden="true">→</span> 03-1</span><span class="sub-name">どの文字が怪しいか探す</span></summary><div class="sub-body"><dl class="chapter-note"><div><dt>ねらい</dt><dd>最後の t から少し戻り、直前に a を打ち忘れた可能性も探す。</dd></div><div><dt>なかったら</dt><dd>g を押した時点では気付けず、次の t がヒントになっても見逃す。</dd></div><div><dt>初出の目安</dt><dd><span class="sentence">後続文字を使う判定はv0（10月18日頃）で確認。</span><span class="sentence">登録語による境界はv5（11月23日）。</span></dd></div></dl>
 <article class="unit" data-alias="登録語保護" id="op-03-1a" data-former-case="登録ありの例"><header class="unit-heading"><span class="op-number detail" role="img" aria-label="03-1a 条件・内訳" title="条件・内訳"><span aria-hidden="true">・</span> 03-1a</span><h4>登録した単語の後ろからミスを探す</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">ari を登録して arigt と打つ</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">先頭の <code>ari</code> を残し、<code>gt</code> だけ調べる</span></span></span></span><div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py">registered_words.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L143">RegisteredWords.inspect<small>143行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L120">RegisteredWords.blocks<small>120行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/registered_words.py#L27">rebase<small>27行</small></code></span></span></p><p class="unit-description">登録語の後ろだけを調べ、修正位置は単語を含む元の文字列の位置に戻す。</p></div>
@@ -256,14 +288,33 @@ html{scroll-padding-top:calc(var(--reading-height,2.8rem) + .35rem)}
 </article>
 <article class="unit" data-alias="前後の稀少性" id="op-03-1d"><header class="unit-heading"><span class="op-number detail" role="img" aria-label="03-1d 条件・内訳" title="条件・内訳"><span aria-hidden="true">・</span> 03-1d</span><h4>この並びで t が出るのは珍しいか</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line"><span class="sentence"><code>arigt</code> の末尾を見る。</span><span class="sentence">t の直前は ig、後ろはまだ空</span></span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">辞書では ig の次が t の確率は約0.00054%</span></span></span></span><div class="implementation"><div class="call-examples"><span class="ref-label">実装例</span><ul><li><code>evidence(&quot;ig&quot;, &quot;t&quot;, &quot;&quot;)</code> で前後の出現率を求める</li></ul></div><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py">statistics.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L93">TwoSidedModel.evidence<small>93行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L64">TwoSidedModel.choose_context<small>64行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L85">TwoSidedModel.normalizer<small>85行</small></code></span></span></p><p class="unit-description">前後を最大2文字ずつ見て、その間にこの綴りが来る確率と、根拠の件数を調べる。</p></div>
 </article></div></details>
-<details class="sub" id="op-03-2"><summary data-alias="B　直し方を点数で比べる B　修正候補の点数計算"><span class="op-number step" role="img" aria-label="03-2 手順" title="手順"><span aria-hidden="true">→</span> 03-2</span><span class="sub-name">直し方を点数で比べる</span></summary><div class="sub-body"><dl class="chapter-note"><div><dt>ねらい</dt><dd>「a を足す」「t を消す」などを比べ、前後の文字と過去の打ち直しに合う順に並べる。</dd></div><div><dt>なかったら</dt><dd>同じ場所に複数の直し方があっても、どれを選ぶか決められない。</dd></div><div><dt>初出の目安</dt><dd><span class="sentence">候補の採点はv0（10月18日頃）。</span><span class="sentence">複数のローマ字表記で根拠を共有する処理はv5（11月23日）。</span></dd></div></dl>
+<details class="sub" id="op-03-2"><summary data-alias="B　直し方を点数で比べる B　修正候補の点数計算 採点式"><span class="op-number step" role="img" aria-label="03-2 手順" title="手順"><span aria-hidden="true">→</span> 03-2</span><span class="sub-name">修正案を集め、点数で比べる</span></summary><div class="sub-body"><dl class="chapter-note"><div><dt>ねらい</dt><dd>「a を足す」「t を消す」などを比べ、前後の文字と過去の打ち直しに合う順に並べる。</dd></div><div><dt>なかったら</dt><dd>同じ場所に複数の直し方があっても、どれを選ぶか決められない。</dd></div><div><dt>初出の目安</dt><dd><span class="sentence">候補の採点はv0（10月18日頃）。</span><span class="sentence">複数のローマ字表記で根拠を共有する処理はv5（11月23日）。</span></dd></div></dl>
 <article class="unit" data-alias="候補の列挙" id="op-03-2.1"><header class="unit-heading"><span class="op-number step" role="img" aria-label="03-2.1 手順" title="手順"><span aria-hidden="true">→</span> 03-2.1</span><h4>過去の打ち直しから修正案を集める</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line"><code>arigt</code> の最後にある <code>t</code></span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">a を前に足す、a に替える、t を消す、など</span></span></span></span><div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py">detector.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L73">FutureDetector.inspect<small>73行</small></code></span></span></p><p class="unit-description">「前は何を、何に直したか」を辞書で引く。</p></div>
 </article>
-<article class="unit" data-alias="文脈との適合度" id="op-03-2.2a"><header class="unit-heading"><span class="op-number detail" role="img" aria-label="03-2.2a 条件・内訳" title="条件・内訳"><span aria-hidden="true">・</span> 03-2.2a</span><h4>直すと前の文字につながるか</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line"><code>arig</code> の後ろに t と at を付けて比べる</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line"><span class="sentence">at が約13.549点高い。</span><span class="sentence">後ろは空で差は0</span></span></span></span></span><div class="implementation"><div class="call-examples"><span class="ref-label">実装例</span><ul><li><code>components(&quot;arig&quot;, &quot;t&quot;, &quot;at&quot;, &quot;&quot;)</code> で左右の差を求める</li></ul></div><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py">statistics.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L20">CharacterModel.probability<small>20行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L29">CharacterModel.sequence_logp<small>29行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L37">CharacterModel.components<small>37行</small></code></span></span></p><p class="unit-description"><span class="sentence">置き換えの前後で、文字の続きやすさがどれだけ変わるかを対数で比べる。</span><span class="sentence">左は最大9文字を見る。</span></p></div>
+<article class="unit score-sheet" id="score" data-alias="03-2.2a 03-2.2b 文脈との適合度 候補の事前重み 直すと前の文字につながるか その直し方の実績を点数に入れる 右文脈 尤度比 分子 分母 対数 点数の計算式 点数計算式 正規化 スコア">
+<header class="unit-heading"><span class="op-number detail" role="img" aria-label="03-2.2 条件・内訳" title="条件・内訳"><span aria-hidden="true">・</span> 03-2.2</span><h4>修正案の採点式</h4></header>
+<div class="score-controls" hidden>
+<label>修正案 <select id="score-edit"><option value="at">a を足す</option><option value="a">a に替える</option><option value="">t を消す</option></select></label>
+<label>後続の文字 <select id="score-suffix"><option value="">なし</option><option>o</option><option>u</option><option>ou</option></select></label>
+</div>
+<div class="score-input"><span class="io-kind">IN</span><code id="score-input">arigt → arigat</code></div>
+<div class="score-ledger" role="group" aria-label="計算を見たい項目を選ぶ">
+<div class="score-ledger-label"><span>項目を選ぶ</span><span>加減点</span></div>
+<button type="button" data-term="left" id="op-03-2.2a" aria-controls="score-work" aria-pressed="false"><span>① 左のつながり</span><span class="score-digits">+13.549</span></button>
+<button type="button" data-term="right" aria-controls="score-work" aria-pressed="false"><span>② 右のつながり</span><span class="score-digits">0.000</span></button>
+<button type="button" data-term="base" aria-controls="score-work" aria-pressed="true"><span>③ 文字頻度の補正</span><span class="score-digits">+2.008</span></button>
+<button type="button" data-term="history" id="op-03-2.2b" aria-controls="score-work" aria-pressed="false"><span>④ 打ち直しの実績</span><span class="score-digits">−6.053</span></button>
+</div>
+<div class="score-total"><span><span class="io-kind">OUT</span> ①＋②＋③＋④</span><strong id="score-total">9.504 点</strong></div>
+<div class="score-work" id="score-work" aria-live="polite" aria-atomic="true">
+<h5 id="score-term-title">③ 文字頻度の補正</h5>
+<dl><div><dt id="score-label-top">分子 · 元の t</dt><dd id="score-top">7.538%</dd></div>
+<div><dt id="score-label-bottom">分母 · 候補 at</dt><dd id="score-bottom">13.43% × 7.538% ≈ 1.012%</dd></div></dl>
+<p class="score-equation" id="score-equation">ln(7.538% ÷ 1.012%) ≈ +2.008 点</p>
+</div>
+<div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py">statistics.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L20">CharacterModel.probability<small>20行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L29">CharacterModel.sequence_logp<small>29行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/statistics.py#L37">CharacterModel.components<small>37行</small></code></span></span></p><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py">detector.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L18">FutureDetector.__init__<small>18行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L73">FutureDetector.inspect<small>73行</small></code></span></span></p></div>
 </article>
-<article class="unit" data-alias="候補の事前重み" id="op-03-2.2b"><header class="unit-heading"><span class="op-number detail" role="img" aria-label="03-2.2b 条件・内訳" title="条件・内訳"><span aria-hidden="true">・</span> 03-2.2b</span><h4>その直し方の実績を点数に入れる</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">辞書には t を at に直した例が3件</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line"><span class="sentence">実績は−6.053点。</span><span class="sentence">前後のつながりなどを加えて9.504点</span></span></span></span></span><div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py">detector.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L18">FutureDetector.__init__<small>18行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/detector.py#L73">FutureDetector.inspect<small>73行</small></code></span></span></p><p class="unit-description"><span class="sentence">前後のつながりの改善を採点し、文字自体の出やすさを差し引く。</span><span class="sentence">過去の打ち直しの重みを加え、点が高い順に並べる。</span></p></div>
-</article>
-<article class="unit" data-alias="複数打ち方の共有" id="op-03-2.2b.1" data-former-case="別表記の例" data-previous-number="03-2.2b.1"><header class="unit-heading"><span class="op-number detail" role="img" aria-label="03-2.2b.補足1 条件・内訳" title="条件・内訳"><span aria-hidden="true">・</span> 03-2.2b.補足1</span><h4>同じかなの別の打ち方でも実例を共有する</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">余分な l を消した例が1件、x を消した例が2件</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">l と x のどちらを消す案にも3件を使う</span></span></span></span><div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/pair_sharing.py">pair_sharing.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/pair_sharing.py#L6">shared_pairs<small>6行</small></code></span></span></p><p class="unit-description">辞書で同じかなの別表記と結ばれた候補どうしが、元の打ち直し例を共有する。</p></div>
+<article class="unit" data-alias="複数打ち方の共有" id="op-03-2.2b.1" data-former-case="別表記の例" data-previous-number="03-2.2b.1 03-2.2b.補足1"><header class="unit-heading"><span class="op-number detail" role="img" aria-label="03-2.2.補足1 条件・内訳" title="条件・内訳"><span aria-hidden="true">・</span> 03-2.2.補足1</span><h4>同じかなの別の打ち方でも実例を共有する</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">余分な l を消した例が1件、x を消した例が2件</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">l と x のどちらを消す案にも3件を使う</span></span></span></span><div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/pair_sharing.py">pair_sharing.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/pair_sharing.py#L6">shared_pairs<small>6行</small></code></span></span></p><p class="unit-description">辞書で同じかなの別表記と結ばれた候補どうしが、元の打ち直し例を共有する。</p></div>
 </article></div></details>
 <details class="sub" id="op-03-3"><summary data-alias="C　最有力の案を実行してよいか確かめる C　発火してよいか確認"><span class="op-number step" role="img" aria-label="03-3 手順" title="手順"><span aria-hidden="true">→</span> 03-3</span><span class="sub-name">最有力の案を実行してよいか確かめる</span></summary><div class="sub-body"><dl class="chapter-note"><div><dt>ねらい</dt><dd>一番よい案でも、点数と実例が足りるまで入力欄には送らない。</dd></div><div><dt>なかったら</dt><dd>候補が一つしかないと、根拠が弱くても「1位」だけで直してしまう。</dd></div><div><dt>初出の目安</dt><dd><span class="sentence">しきい値と拒否登録はv0（10月18日頃）。</span><span class="sentence">数字を失う修正の保護はv3 α1（10月27日）、初期9.5点はv4（11月7日）。</span></dd></div></dl>
 <article class="unit" data-alias="発火条件" id="op-03-3a"><header class="unit-heading"><span class="op-number detail" role="img" aria-label="03-3a 条件・内訳" title="条件・内訳"><span aria-hidden="true">・</span> 03-3a</span><h4>点数と実例の数が足りたときだけ直す</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">t → at は9.504点で、過去に3例ある</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">基準の9.5点と2例を両方超え、この修正を選ぶ</span></span></span></span><div class="implementation"><div class="call-examples"><span class="ref-label">実装例</span><ul><li><code>result.fires</code> → <code>True</code></li></ul></div><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py">model.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py#L78">Result.fires<small>78行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py#L92">Result.candidate_block_reason<small>92行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/model.py#L83">Result.candidate_required_count<small>83行</small></code></span></span></p><p class="unit-description">誤字検出、最良候補、点数、必要観測数、数字を失う修正の禁止、登録語保護を確認。</p></div>
@@ -461,7 +512,12 @@ function showAnchor(id) {
     if (link.hash === '#' + chapterId) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
-  target.scrollIntoView({block:'start'});
+  if (target.matches('.score-ledger button')) {
+    selectScoreTerm(target.dataset.term);
+    target.closest('article').scrollIntoView({block:'start'});
+  } else {
+    target.scrollIntoView({block:'start'});
+  }
 }
 function filter() {
   const terms = words(input.value);
@@ -587,6 +643,129 @@ content.addEventListener('toggle', requestLocation, true);
 content.addEventListener('input', requestLocation);
 content.addEventListener('click', requestLocation);
 if ('ResizeObserver' in window) new ResizeObserver(requestLocation).observe(content);
+
+// Windows v5 dictionary probabilities for the three examples; every choice edits the same t.
+const scoreData = {
+  "frequency": {
+    "a": 0.13431104661050583,
+    "t": 0.07538407464937308
+  },
+  "corrected": 128,
+  "opportunities": 12895,
+  "edits": {
+    "t": {
+      "left": [
+        1.0589585652686777e-06
+      ],
+      "next": {
+        "u": 0.053200565202787244,
+        "o": 0.21455774303530215,
+        "ou": 0.0744143651583107
+      }
+    },
+    "at": {
+      "left": [
+        0.9534615123141035,
+        0.8508925418546741
+      ],
+      "next": {
+        "u": 0.0011452304662581958,
+        "o": 0.9092045908651704,
+        "ou": 0.8398467677623983
+      },
+      "count": 3
+    },
+    "a": {
+      "left": [
+        0.9534615123141035
+      ],
+      "next": {
+        "u": 0.009180248379637379,
+        "o": 0.019930120582408447,
+        "ou": 0.03039770046219205
+      },
+      "count": 8
+    },
+    "": {
+      "left": [],
+      "next": {
+        "u": 0.007933749059194597,
+        "o": 0.026013147317707878,
+        "ou": 0.061708403004097245
+      },
+      "count": 29
+    }
+  }
+};
+const scoreSheet = document.getElementById('score');
+const editSelect = document.getElementById('score-edit');
+const suffixSelect = document.getElementById('score-suffix');
+const termButtons = Array.from(scoreSheet.querySelectorAll('[data-term]'));
+const termTitle = {left:'① 左のつながり',right:'② 右のつながり',base:'③ 文字頻度の補正',history:'④ 打ち直しの実績'};
+let scoreTerm = 'base';
+function product(factors) { return factors.reduce((a,b)=>a*b,1); }
+function percent(value) { return Number((value*100).toPrecision(4)).toString()+'%'; }
+function points(value) { return (value===0?'':value>0?'+':'−')+Math.abs(value).toFixed(3); }
+function showFactors(factors) {
+  if (!factors.length) return '1（空文字）';
+  const terms = factors.map(percent);
+  return terms.length===1 ? terms[0] : terms.join(' × ')+' ≈ '+percent(product(factors));
+}
+function renderScore() {
+  const target = editSelect.value, suffix = suffixSelect.value;
+  const candidate = scoreData.edits[target], original = scoreData.edits.t;
+  const following = (edit) => Array.from(suffix,(_,i)=>edit.next[suffix.slice(0,i+1)]);
+  const base = (word) => Array.from(word,c=>scoreData.frequency[c]);
+  const corrected = scoreData.corrected, unchanged = scoreData.opportunities-corrected;
+  const historyScore = .5*Math.log((corrected+.5)/(unchanged+.5))+Math.log(candidate.count/corrected);
+  const ratios = {
+    left:[candidate.left,original.left], right:[following(candidate),following(original)],
+    base:[base('t'),base(target)]
+  };
+  const scores = {};
+  for (const [term,[numerator,denominator]] of Object.entries(ratios)) {
+    scores[term] = Math.log(product(numerator)/product(denominator));
+  }
+  scores.history = historyScore;
+  const text = (id,value) => { document.getElementById(id).textContent = value; };
+  text('score-input','arigt'+suffix+' → arig'+target+suffix);
+  text('score-total',(scores.left+scores.right+scores.base+scores.history).toFixed(3)+' 点');
+  for (const button of termButtons) {
+    button.setAttribute('aria-pressed',String(button.dataset.term===scoreTerm));
+    button.querySelector('.score-digits').textContent = points(scores[button.dataset.term]);
+  }
+  text('score-term-title',termTitle[scoreTerm]);
+  const edited = target || '空文字';
+  if (scoreTerm==='history') {
+    text('score-label-top','修正した / しなかった');
+    text('score-top',corrected.toLocaleString('ja-JP')+'件 / '+unchanged.toLocaleString('ja-JP')+'件');
+    text('score-label-bottom','この候補 / 全修正');
+    text('score-bottom',candidate.count+'件 / '+corrected+'件');
+    text('score-equation','½ ln('+ (corrected+.5)+' ÷ '+(unchanged+.5)+') + ln('+candidate.count+' ÷ '+corrected+') ≈ '+points(historyScore)+' 点');
+    return;
+  }
+  const labels = {
+    left:['分子 · arig の次が '+edited,'分母 · arig の次が t'],
+    right:['分子 · arig'+target+' の後','分母 · arigt の後'],
+    base:['分子 · 元の t','分母 · 候補 '+edited]
+  }[scoreTerm];
+  const [top,bottom]=ratios[scoreTerm];
+  text('score-label-top',labels[0]);
+  text('score-label-bottom',labels[1]);
+  text('score-top',showFactors(top));
+  text('score-bottom',showFactors(bottom));
+  const operand = factors => factors.length ? percent(product(factors)) : '1';
+  text('score-equation','ln('+operand(top)+' ÷ '+operand(bottom)+') ≈ '+points(scores[scoreTerm])+' 点');
+}
+function selectScoreTerm(term) {
+  scoreTerm = term;
+  renderScore();
+}
+for (const button of termButtons) button.addEventListener('click',()=>selectScoreTerm(button.dataset.term));
+editSelect.addEventListener('change',renderScore);
+suffixSelect.addEventListener('change',()=>selectScoreTerm('right'));
+scoreSheet.querySelector('.score-controls').hidden=false;
+renderScore();
 
 if (location.hash) followHash();
 </script>
