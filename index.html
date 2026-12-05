@@ -366,12 +366,20 @@ html{scroll-padding-top:calc(var(--reading-height,2.8rem) + .35rem)}
 .delivery-targets { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .34rem .7rem; margin: 0; }
 .delivery-targets dt { font-weight: 600; }
 .delivery-targets dd { margin: 0; font-weight: 500; }
+.app-location { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .3rem; margin: .35rem 0 0; font-size: .875rem; line-height: 1.6; }
+.app-location dt { color: var(--muted); }
+.app-location dd { margin: 0; min-width: 0; }
+.app-location ol { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.app-location li { font-weight: 600; color: #345247; }
+.path-slash { margin-inline: .25em; color: #64766d; font-weight: 400; }
 #analysis-log .log-output { margin-top: 1rem; }
 #analysis-log pre {
   margin: 0; padding: .9rem 1rem; min-width: 0;
   border-inline-start: 2px solid #b7c7bc; background: #f5f8f5; color: var(--ink);
   font: .9rem/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
 }
+#analysis-log .log-output > pre { font-family: "Yu Gothic UI", Meiryo, sans-serif; }
+#analysis-log .log-output > pre strong { color: #155b72; font-size: 1.16em; }
 #analysis-log .log-timing { margin-top: .75rem; }
 #analysis-log .log-timing > summary { padding: .5rem 0; color: var(--green); font-size: .9rem; font-weight: 650; }
 #analysis-log .log-timing > summary::before { content: "＋"; display: inline-block; width: 1.6em; }
@@ -527,34 +535,39 @@ html{scroll-padding-top:calc(var(--reading-height,2.8rem) + .35rem)}
 <div class="tree"><details class="node" id="settings"><summary><span class="num">A</span><span class="node-text"><strong>どこまで自動で直すか</strong></span><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><article class="unit" id="op-b-2a" data-alias="判定設定 score_threshold gui.py App.use_score_threshold">
 <header class="unit-heading"><span class="op-number detail" role="img" aria-label="A-1 項目"><span aria-hidden="true">・</span> A-1</span><h4>修正パワー調整</h4></header>
+<dl class="app-location"><dt>アプリでの場所：</dt><dd><ol role="list"><li>環境設定</li><li><span class="path-slash" aria-hidden="true"> / </span>修正パワー調整</li></ol></dd></dl>
 <span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">同じ候補 <code>t → at</code>　<strong>9.504点</strong></span></span></span>
 <span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">弱（12点）なら見送り</span><span class="io-line">中（9.5点）・強（8点）なら <code>at</code> を採用</span></span></span></span><p class="unit-aside">弱・中・強で変わるのは<a href="#op-03-3a">03-4.1の点数の下限</a>。</p>
 </article>
 <article class="unit" id="op-d-2a" data-alias="単語 保護 登録語 registered_words.py">
 <header class="unit-heading"><span class="op-number detail" role="img" aria-label="A-2 項目"><span aria-hidden="true">・</span> A-2</span><h4>その言葉をいつも守る</h4></header>
-<span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">「直さない言葉リスト」に <code>ari</code> を登録</span></span></span>
+<dl class="app-location"><dt>アプリでの場所：</dt><dd><ol role="list"><li>動作</li><li><span class="path-slash" aria-hidden="true"> / </span>さらに（new!）</li><li><span class="path-slash" aria-hidden="true"> / </span>追加</li></ol></dd></dl>
+<span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">守りたい綴り <code>ari</code> を登録</span></span></span>
 <span class="io out"><span class="io-kind">OUT</span><span><span class="io-line"><code>arigt</code> の <strong>ari</strong> を守り、<a href="#op-03-1a">03-1.1</a> で残りの <code>gt</code> を調べる</span></span></span></span>
 </article>
 <article class="unit" id="op-d-2b" data-alias="拒否リスト 次回から拒否 features/rejection">
 <header class="unit-heading"><span class="op-number detail" role="img" aria-label="A-3 項目"><span aria-hidden="true">・</span> A-3</span><h4>この直し方だけを断る</h4></header>
-<span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">履歴で <code>arigt → arigat</code> を選び、「選択ログを拒否」</span></span></span>
+<dl class="app-location"><dt>アプリでの場所：</dt><dd><ol role="list"><li>分析</li><li><span class="path-slash" aria-hidden="true"> / </span>ログ</li><li><span class="path-slash" aria-hidden="true"> / </span>選択ログを拒否</li></ol></dd></dl>
+<span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">履歴で <code>arigt → arigat</code> を選ぶ</span></span></span>
 <span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">次に同じ修正が1位でも、<a href="#op-03-3b">03-4.2</a> で止める</span></span></span></span>
 </article>
 <p class="unit-aside note">初出の目安　修正パワー・修正の拒否はv0（10月18日頃）、単語の保護はv5（11月23日頃）。</p></div></details>
 <details class="node" id="gui"><summary><span class="num">B</span><span class="node-text"><strong>修正の結果を確かめる</strong></span><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><article class="unit" id="op-b-2c" data-alias="シミュレーション 観察のみ gui.py App.simulate">
 <header class="unit-heading"><span class="op-number detail" role="img" aria-label="B-1 項目"><span aria-hidden="true">・</span> B-1</span><h4>おためし入力で1打ずつ試す</h4></header>
-<span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">おためし欄に <code>arigt</code> →「1文字ずつ確認」</span></span></span>
-<span class="io out"><span class="io-kind">OUT</span><span><span class="io-line"><code>t</code> の行に模擬修正 <code>arigt → arigat</code></span></span></span></span><p class="unit-aside" id="op-03-3c">普段の入力で試すなら「観察のみ」。候補を表示し、打った文字はそのまま。</p>
+<dl class="app-location"><dt>アプリでの場所：</dt><dd><ol role="list"><li>分析</li><li><span class="path-slash" aria-hidden="true"> / </span>おためし入力</li><li><span class="path-slash" aria-hidden="true"> / </span>1文字ずつ確認</li></ol></dd></dl>
+<span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">おためし欄に <code>arigt</code> と入力</span></span></span>
+<span class="io out"><span class="io-kind">OUT</span><span><span class="io-line"><code>t</code> の行に模擬修正 <code>arigt → arigat</code></span></span></span></span><p class="unit-aside" id="op-03-3c">普段の入力で候補だけを見るときは、<strong>動作 / 観察のみ</strong>。</p>
 </article>
 <article class="unit" id="analysis-log" data-alias="GUI 分析 ログ 修正履歴 どう直したか1件ずつ残す 候補の根拠 送信結果 処理時間 corrections.jsonl" data-previous-number="B-2b B-1.2 B-2.4 05-4.補足1">
 <header class="unit-heading"><span class="op-number detail" role="img" aria-label="B-2 項目" title="条件・内訳"><span aria-hidden="true">・</span> B-2</span><h4 id="op-b-2b">分析／ログ</h4></header>
+<dl class="app-location"><dt>アプリでの場所：</dt><dd><ol role="list"><li>分析</li><li><span class="path-slash" aria-hidden="true"> / </span>ログ</li></ol></dd></dl>
 <div class="unit-example" id="op-b-1b">
-  <div class="io in"><span class="io-kind">IN</span><span>履歴から「修正送信」を1件選ぶ</span></div>
-  <div class="io out"><span class="io-kind">OUT</span><span>Windows版のログ原文</span></div>
+  <div class="io in"><span class="io-kind">IN</span><span>左の一覧で「修正送信」を1件選ぶ</span></div>
+  <div class="io out"><span class="io-kind">OUT</span><span>右側にログ原文を表示</span></div>
 </div>
 <div class="log-output" id="op-05-4a">
-  <pre aria-label="修正ログの原文">だけてありgt → だけてありがt
+  <pre aria-label="修正ログの原文"><strong>だけてありgt → だけてありがt</strong>
 daketearigt → daketearigat
 2026-12-05T19:33:18+09:00　修正送信
 
