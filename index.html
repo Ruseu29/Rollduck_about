@@ -366,15 +366,17 @@ html{scroll-padding-top:calc(var(--reading-height,2.8rem) + .35rem)}
 .delivery-targets { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .34rem .7rem; margin: 0; }
 .delivery-targets dt { font-weight: 600; }
 .delivery-targets dd { margin: 0; font-weight: 500; }
-#analysis-log th { white-space: nowrap; padding-inline-end: .9rem; }
-#analysis-log td { overflow-wrap: anywhere; }
-#analysis-log .log-reading { display: grid; grid-template-columns: max-content 1fr; gap: .5rem .9rem; margin: 1rem 0 .2rem; padding-top: .85rem; border-top: 1px solid var(--line); font-size: .9rem; }
-#analysis-log .log-reading dt { font-weight: 650; }
-#analysis-log .log-reading dd { margin: 0; }
-@media (max-width: 520px) {
-  #analysis-log .log-reading { grid-template-columns: 1fr; gap: .12rem; }
-  #analysis-log .log-reading dd + dt { margin-top: .6rem; }
+#analysis-log .log-output { margin-top: 1rem; }
+#analysis-log pre {
+  margin: 0; padding: .9rem 1rem; min-width: 0;
+  border-inline-start: 2px solid #b7c7bc; background: #f5f8f5; color: var(--ink);
+  font: .9rem/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
 }
+#analysis-log .log-timing { margin-top: .75rem; }
+#analysis-log .log-timing > summary { padding: .5rem 0; color: var(--green); font-size: .9rem; font-weight: 650; }
+#analysis-log .log-timing > summary::before { content: "＋"; display: inline-block; width: 1.6em; }
+#analysis-log .log-timing[open] > summary::before { content: "−"; }
+#analysis-log .log-timing pre { font-size: .84rem; }
 .topic-tabs { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; border-bottom: 1px solid #bfcec3; }
 #improvements .group-head { margin-bottom: 1rem; }
 .topic-tabs button { padding: .48rem .2rem; background: transparent; color: #52655a; border: 0; border-bottom: 3px solid transparent; }
@@ -512,7 +514,7 @@ html{scroll-padding-top:calc(var(--reading-height,2.8rem) + .35rem)}
 <article class="unit" id="op-05-1" data-alias="送信の可否"><header class="unit-heading"><span class="op-number step" role="img" aria-label="05-1 手順" title="手順"><span aria-hidden="true">→</span> 05-1</span><h4>予約した欄に送れるか確かめる</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">予約時と同じ欄・打鍵番号。修正オン、拒否なし</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line"><code>valid(job) → True</code>　送信へ</span></span></span></span><div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L368">Service.valid<small>368行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L394">Service.execute<small>394行</small></code></span></span></p></div></article>
 <article class="unit" id="op-05-2" data-alias="実際にキーを送る"><header class="unit-heading"><span class="op-number step" role="img" aria-label="05-2 手順" title="手順"><span aria-hidden="true">→</span> 05-2</span><h4>1キーずつ確かめて送る</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line"><code>job.plan.inputs</code>　【⌫】→【a】→【t】</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">「ありg」→「ありが」→「ありがt」</span></span></span></span><p class="unit-aside">5ms待つのは予約後の1回。各キーの直前に <code>valid(job)</code> を調べ、<code>False</code> なら残りを止めます。</p><div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py">monitor.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/monitor.py#L260">PynputSender.send<small>260行</small></code></span></span></p><p class="unit-description">1キーを押して離してから次へ進む。最後のキーを離したあとも入力先を確認する。</p></div></article>
 <article class="unit supplement-unit" id="op-05-5a" data-previous-number="05-5 05-5a 05-5a.1" data-alias="途中送信 中断・再開"><header class="unit-heading"><span class="op-number detail" role="img" aria-label="05-2.補足1 補足" title="補足"><span aria-hidden="true">・</span> 05-2.補足1</span><h4 id="op-05-5">送信の途中でクリックしたら？</h4></header><span class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">【⌫】を送信 → 別の入力欄をクリック</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">【a】【t】は送らず中断</span><span class="io-line"><code>self.text = ""</code>、<code>pending = None</code></span></span></span></span><p class="unit-aside" id="op-05-5a.1">【Enter】で区切ると、次の打鍵から再開。</p><div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L164">Service.recover_interrupted_send<small>164行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L242">Service.consume<small>242行</small></code></span></span></p><p class="unit-description">途中送信後の再開はv0、外部入力による中断の強化はv3 α2（10月27日）。</p></div></article>
-<article class="unit" id="op-05-3" data-previous-number="05-4" data-alias="内部状態の更新 修正結果の発行 履歴 GUI ポップアップ"><header class="unit-heading"><span class="op-number step" role="img" aria-label="05-3 手順" title="手順"><span aria-hidden="true">→</span> 05-3</span><h4 id="op-05-4">修正の完了を各所に知らせる</h4></header><div class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">【⌫】【a】【t】の送信完了</span></span></span><div class="io out"><span class="io-kind">OUT</span><dl class="delivery-targets"><dt>GUI</dt><dd>履歴に「ありgt → ありがt」を1件追加</dd><dt>ポップアップ</dt><dd>通知オンなら3秒後の表示を予約</dd><dt>内部</dt><dd><code>self.text = "arigat"</code></dd></dl></div></div><p class="unit-aside"><a href="#analysis-log">GUI「分析／ログ」の読み方</a></p><div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L394">Service.execute<small>394行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L521">Service.publish<small>521行</small></code></span></span></p><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L813">App.accept_event<small>813行</small></code></span></span></p><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/notifications.py">notifications.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/notifications.py#L42">DelayedNotifications.handle<small>42行</small></code></span></span></p><p class="unit-description">次の通常判定は <code>future_floor = 6</code> から。表示例はかな変換で再現したもの。</p></div></article>
+<article class="unit" id="op-05-3" data-previous-number="05-4" data-alias="内部状態の更新 修正結果の発行 履歴 GUI ポップアップ"><header class="unit-heading"><span class="op-number step" role="img" aria-label="05-3 手順" title="手順"><span aria-hidden="true">→</span> 05-3</span><h4 id="op-05-4">修正の完了を各所に知らせる</h4></header><div class="unit-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">【⌫】【a】【t】の送信完了</span></span></span><div class="io out"><span class="io-kind">OUT</span><dl class="delivery-targets"><dt>GUI</dt><dd>履歴に「ありgt → ありがt」を1件追加</dd><dt>ポップアップ</dt><dd>通知オンなら3秒後の表示を予約</dd><dt>内部</dt><dd><code>self.text = "arigat"</code></dd></dl></div></div><p class="unit-aside"><a href="#analysis-log">GUI「分析／ログ」で実ログを見る</a></p><div class="implementation references-only"><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py">service.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L394">Service.execute<small>394行</small></code> <code class="ref" title="AutoCorrectAppFuture/ippo_future/service.py#L521">Service.publish<small>521行</small></code></span></span></p><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py">gui.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/gui.py#L813">App.accept_event<small>813行</small></code></span></span></p><p class="symbols"><span class="ref-group"><span class="ref-label">ファイル</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/notifications.py">notifications.py</code></span></span><span class="ref-group"><span class="ref-label">定義</span><span class="ref-items"><code class="ref" title="AutoCorrectAppFuture/ippo_future/notifications.py#L42">DelayedNotifications.handle<small>42行</small></code></span></span></p><p class="unit-description">次の通常判定は <code>future_floor = 6</code> から。表示例はかな変換で再現したもの。</p></div></article>
 </div></details>
 <details class="node" id="review"><summary data-alias="修正後の追跡・次打鍵"><span class="clock-mark" aria-hidden="true">次の1打</span><span class="num">06</span><span class="node-text"><strong>次の1打で修正を見直す</strong><span class="flow-example"><span class="io in"><span class="io-kind">IN</span><span><span class="io-line">修正直後に o を押す</span></span></span><span class="io out"><span class="io-kind">OUT</span><span><span class="io-line">「ありがと」を維持。続く【u】で「ありがとう」</span></span></span></span><span class="entry"><span class="entry-label">入口</span><code>service.py</code> <code>Service._reconsider</code></span></span><span class="chev" aria-hidden="true"></span></summary>
 <div class="body"><dl class="chapter-note"><div><dt>ねらい</dt><dd>次の o まで見て、さっき足した a を残すか、戻すか、別の直し方に替える。</dd></div><div><dt>なかったら</dt><dd>次に打った文字と合わなくなっても、最初に選んだ修正が残る。</dd></div><div><dt>初出の目安</dt><dd><span class="sentence">2026年10月27日 · v3.0.8-alpha.1で初登場。</span><span class="sentence">通常配布には11月7日のv4で採用。</span></dd></div></dl><p class="intro">見直すのは、直後の1打で最初の修正だけ。</p>
@@ -549,19 +551,43 @@ html{scroll-padding-top:calc(var(--reading-height,2.8rem) + .35rem)}
 <header class="unit-heading"><span class="op-number detail" role="img" aria-label="B-2 項目" title="条件・内訳"><span aria-hidden="true">・</span> B-2</span><h4 id="op-b-2b">分析／ログ</h4></header>
 <div class="unit-example" id="op-b-1b">
   <div class="io in"><span class="io-kind">IN</span><span>履歴から「修正送信」を1件選ぶ</span></div>
-  <div class="io out"><span class="io-kind">OUT</span><span>修正前 → 修正後 <small class="sentence">かな表示・ローマ字</small></span></div>
+  <div class="io out"><span class="io-kind">OUT</span><span>Windows版のログ原文</span></div>
 </div>
-<div class="trace-example key-examples" id="op-05-4a">
-  <table aria-label="修正ログの4つの判定"><tbody>
-    <tr><th scope="row">① 後続文字</th><td>何文字あとで気づいたか ／ 上限</td></tr>
-    <tr><th scope="row">② 事前調査</th><td>左のつながり・左右のつながりの出現率</td></tr>
-    <tr><th scope="row">③ 点数</th><td><a href="#score">候補の点数</a> ≥ 修正パワーの下限</td></tr>
-    <tr><th scope="row">④ 通常入力</th><td>そのまま打った回数 &lt; 保護する回数</td></tr>
-  </tbody></table>
-  <dl class="log-reading" id="op-b-2d">
-    <dt>キー送信</dt><dd>アプリが送ったキーと、送信できたかどうか。</dd>
-    <dt>修正後の操作</dt><dd>その後にユーザーが打った最大5打鍵。クリックなどで記録終了。</dd>
-  </dl>
+<div class="log-output" id="op-05-4a">
+  <pre aria-label="修正ログの原文">だけてありgt → だけてありがt
+daketearigt → daketearigat
+2026-12-05T19:33:18+09:00　修正送信
+
+修正後の操作：3/5打鍵　マウスクリック
++68 ms　'o'
++116 ms　'u'
++819 ms　Key.enter
+
+✓ ①②③④　× —
+
+✓ ①  0文字後 / 上限3文字
+✓ ②  事前調査通過：左0.00%、左右0.00%
+✓ ③  9.50点 ≥ 8点
+✓ ④  通常入力0回 &lt; 18回
+後続0文字 / 最小編集 't' → 'at'
+点数9.504 = 左13.549 + 後続0.000 − 長さ補正-2.008 + 履歴-6.053
+候補の根拠：'aketearig'、3例 / 必要2例
+操作：Backspace → a → t
+キー送信完了。入力先の画面への反映は自動確認していません。</pre>
+  <details class="log-timing" id="op-b-2d">
+    <summary>処理時間とキー送信の実測（10行）</summary>
+    <pre aria-label="計測ログの原文">全体(ms)：hook→callback 0.87 / Logger 3.83 / filter 0.02 / Window 0.16 / 判定 1.84 / plan 0.25
+Logger内(ms)：node 0.00 / dataset 3.81 [layout 0.02, IME-open 3.73, conversion —, その他 0.06]
+Window内(ms)：current 0.14 / modified 0.02　Service：lock 0.00 / text 0.03 / emit 0.09
+判定内(ms)：detect — / 候補① 0.00 / 候補② 0.00
+待機/送信前(ms)：queue→dispatch 5.62 / wait要求 4.75 / wait実測 5.32 / 超過 0.57 / wake→dispatch 0.02 / hook→初回press 13.40
+valid内(ms)：#0 total 0.29 (state 0.07, focus 0.22) / #1 total 0.10 (state 0.04, focus 0.06) / #2 total 2.10 (state 1.29, focus 0.81) / #3 total 0.79 (state 0.27, focus 0.51) / #4 total 0.14 (state 0.06, focus 0.08)
+各送信(ms)：Backspace valid 0.10, press 2.11, release 5.37, 合計 7.48 / a valid 2.11, press 2.12, release 1.65, 合計 3.77 / t valid 0.80, press 1.16, release 1.53, 合計 2.69
+press開始間隔(ms)：Backspace→a 9.60 / a→t 4.58
+注入hook：Backspace↓ +13.94ms (OS +16ms) / Backspace↑ +17.84ms (OS +16ms) / A↓ +23.53ms (OS +16ms) / A↑ +25.50ms (OS +16ms) / T↓ +27.88ms (OS +16ms) / T↑ +29.53ms (OS +31ms)
+注入keydown間隔：Backspace→A perf 9.58ms, OS 0ms / A→T perf 4.36ms, OS 0ms</pre>
+  </details>
+  <p class="unit-aside"><a href="#score">03で点数の計算式を見る</a></p>
 </div>
 </article>
 <p class="unit-aside note">初出の目安　おためし入力・修正履歴はv0（10月18日頃）。</p></div></details></div></section>
