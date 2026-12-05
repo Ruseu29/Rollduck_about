@@ -296,20 +296,29 @@ html{scroll-padding-top:calc(var(--reading-height,2.8rem) + .35rem)}
 }
 
 /* Give chapters a stronger boundary than the groups of steps inside them. */
-.tree { --chapter-rule: #82998d; --open-edge: #cbd7cf; border-inline-width: 0; }
-.tree > .node { border-inline: 1px solid var(--open-edge); }
-.tree > .node + .node { border-block-start: 2px solid var(--chapter-rule); }
-.tree > .node:not([open]) { border-inline-color: var(--chapter-rule); }
-/* The inner pixel thickens the closed edge without moving the text on toggle. */
-.tree > .node:not([open]) > summary {
-  box-shadow: inset 1px 0 var(--chapter-rule), inset -1px 0 var(--chapter-rule);
+.tree { --chapter-rule: #82998d; border: 0; }
+.tree > .node {
+  --edge-width: 1px;
+  --edge-color: #cbd7cf;
+  /* Reserve the same two pixels in either state so the text stays put. */
+  --edge-gap: calc(2px - var(--edge-width));
+  border-inline: var(--edge-width) solid var(--edge-color);
+  padding-inline: var(--edge-gap);
 }
-.tree > .node:first-child, .tree > .node:first-child > summary {
+.tree > .node:not([open]) { --edge-width: 2px; --edge-color: var(--chapter-rule); }
+.tree > .node + .node { border-block-start: 2px solid var(--chapter-rule); }
+.tree > .node:nth-child(1 of .node:not([hidden])) {
+  border-block-start: var(--edge-width) solid var(--edge-color);
+  padding-block-start: var(--edge-gap);
   border-start-start-radius: inherit; border-start-end-radius: inherit;
 }
-.tree > .node:last-child, .tree > .node:last-child:not([open]) > summary {
+.tree > .node:nth-last-child(1 of .node:not([hidden])) {
+  border-block-end: var(--edge-width) solid var(--edge-color);
+  padding-block-end: var(--edge-gap);
   border-end-start-radius: inherit; border-end-end-radius: inherit;
 }
+.tree > .node > summary { border-radius: inherit; }
+.tree > .node[open] > summary { border-end-start-radius: 0; border-end-end-radius: 0; }
 .tree > .node > summary { background: #eff4f0; }
 .tree > .node[open] > summary, .tree > .node > summary:hover { background: #e3ede6; }
 .supplement-unit { margin-inline-start: clamp(.4rem, 2vw, 1.35rem); }
